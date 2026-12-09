@@ -13,10 +13,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lentons Lane">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-italic.woff2) format("woff2")}
 /* VOICE occasion: a village chapel throwing its doors open, warm and joyful
    IDEA the chapel at golden hour, windows lit, everyone walking up the path
    PICTURE full-screen sunset scene, glowing windows and light spilling down the path
@@ -525,6 +529,11 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 @media(max-width:980px){.cuhome{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.cu summary{grid-template-columns:50px 58px minmax(0,1fr) 18px;gap:9px;padding:10px 12px}}
+.priv .wrap{max-width:860px}.priv h2{font-size:clamp(26px,3.4vw,34px);margin:34px 0 10px}.priv h2:first-child{margin-top:0}
+.priv p,.priv li{font-size:17px;line-height:1.65}.priv ul{padding-left:22px}.priv li{margin:6px 0}
+.priv .pbox{background:var(--panel);border:1px solid var(--line);border-left:5px solid #2f8240;border-radius:16px;padding:16px 20px;margin:18px 0}
+.priv .upd{color:#4f6656;font-size:15px}
+footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 </style>
 </head>
 <body>
@@ -687,7 +696,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
         <p style="margin:0 0 16px"><b>See our latest posts here</b></p>
         <button type="button" class="btn" id="fbshow">Show our latest Facebook posts</button>
-        <p class="fbsmall">This loads content from Facebook, which may set cookies.</p>
+        <p class="fbsmall">This loads content from Facebook, which may set cookies. <a href="#privacy" style="color:var(--brick)">Privacy notice</a></p>
       </div>
     </div>
   </div>
@@ -1116,6 +1125,55 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
   </div>
 </section>
 
+<header class="phead" data-page="privacy"><div class="wrap"><img src="tree.png" alt="" class="pht"><div><p class="crumb"><a href="#home">Home</a> › Privacy</p><h1>Privacy notice</h1><p>How we look after your information, in plain English.</p></div></div></header>
+<section class="band priv" id="privacy-notice" data-page="privacy">
+  <div class="wrap">
+    <div class="pbox"><b>In short:</b> this website does not track you, has no adverts and uses no analytics. We only hold information you choose to give us, we use it only to help you, and we never sell or share it for marketing.</div>
+
+    <h2>Who we are</h2>
+    <p>This website belongs to Lentons Lane Baptist Church, Lentons Lane, Aldermans Green, Coventry CV2 1NY. We are responsible for any personal information you give us through it. You can contact us about privacy at <a href="mailto:lentonslanebaptistchurch@gmail.com">lentonslanebaptistchurch@gmail.com</a>.</p>
+
+    <h2>Information you give us</h2>
+    <p>When you email us, message us on Facebook, or fill in a form on this website (for example to ask for prayer, a lift, a visit or to enquire about hiring the hall), we receive what you choose to send, such as your name, contact details and message.</p>
+    <ul>
+      <li><b>Why we use it:</b> only to reply and to help with what you asked for. For prayer requests, only the minister and those you agree to will see what you share.</li>
+      <li><b>Our lawful basis:</b> your consent, or our legitimate interest in responding to you and running the life of the church. Where you tell us something sensitive, such as about your health or faith, we keep it confidential and use it only with your permission.</li>
+      <li><b>How long we keep it:</b> only as long as we need it. Messages and form replies are normally deleted within 12 months, sooner if you ask.</li>
+      <li><b>Who sees it:</b> the minister and the church officers who need it to help you. We never sell it or pass it on for marketing.</li>
+    </ul>
+
+    <h2>Information stored on your own device</h2>
+    <p>A few features remember your choices in your own browser, using its local storage. This stays on your phone or computer and is never sent to us:</p>
+    <ul>
+      <li>which Bible reading plan you chose and the days you have ticked off;</li>
+      <li>your preferred text size for the hymns;</li>
+      <li>whether you chose to show our Facebook posts.</li>
+    </ul>
+    <p>You can clear these at any time by clearing your browser's site data. We use no tracking or advertising cookies.</p>
+
+    <h2>Things from other websites</h2>
+    <p>Some features come from other organisations. Nothing from them loads until you choose to use it:</p>
+    <ul>
+      <li><b>Facebook posts:</b> our latest posts only load when you press "Show our latest Facebook posts". Facebook may then set its own cookies and learn that you visited, under <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Facebook's privacy policy</a>.</li>
+      <li><b>Sermon videos:</b> these are hosted by Logos Sermons (Faithlife) and only load when you press Play. Faithlife's <a href="https://faithlife.com/privacy" target="_blank" rel="noopener">privacy policy</a> then applies.</li>
+      <li><b>Add to calendar and maps:</b> these buttons open Google Calendar, Outlook or Google Maps only when you tap them.</li>
+      <li><b>"Read it to me":</b> uses your device's own built-in voice. Some browsers may use an online voice provided by the browser maker.</li>
+      <li><b>Links:</b> we link to other websites, such as Bible Gateway and local history sites. Their own privacy policies apply once you visit them.</li>
+    </ul>
+
+    <h2>Our website host</h2>
+    <p>This website is hosted by Netlify. Like any web host, Netlify's servers briefly record technical details such as your IP address and browser type to deliver the pages and keep them secure. We do not use this to identify you. See <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify's privacy policy</a>. Our fonts are stored on our own website, so no font service sees your visit.</p>
+
+    <h2>Children</h2>
+    <p>This website does not knowingly collect information from children. Bookings and enquiries for children's groups should be made by a parent or carer.</p>
+
+    <h2>Your rights</h2>
+    <p>Under UK data protection law you can ask to see the information we hold about you, ask us to correct or delete it, or ask us to stop using it. Just email us and we will reply within one month. If you are unhappy with how we have handled your information, please talk to us first. You also have the right to complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+
+    <p class="upd">Last updated: 9 December 2026.</p>
+  </div>
+</section>
+
 <section class="band explore"><div class="wrap"><h2>Explore</h2><div class="exg"><a class="exc" href="#home" data-for="home"><img src="hero.jpg" alt=""><span><b>Home</b>Welcome and Sunday services</span></a><a class="exc" href="#whats-on" data-for="whats-on"><img src="harvest.jpg" alt=""><span><b>What's on</b>Weekly groups and events</span></a><a class="exc" href="#families" data-for="families"><img src="stayplay.jpg" alt=""><span><b>Families</b>Stay & Play, Little Acorns and parties</span></a><a class="exc" href="#faith" data-for="faith"><img src="prayer.jpg" alt=""><span><b>Faith</b>Bible, prayer and inspiration</span></a><a class="exc" href="#stories" data-for="stories"><img src="christmas.jpg" alt=""><span><b>Stories</b>Bible stories and memories</span></a><a class="exc" href="#hymns" data-for="hymns"><img src="light-service.png" alt=""><span><b>Hymns</b>Much-loved hymns and their stories</span></a><a class="exc" href="#about" data-for="about"><img src="welcome.jpg" alt=""><span><b>About us</b>Our minister and how we can help</span></a><a class="exc" href="#history" data-for="history"><img src="chapel1845.jpg" alt=""><span><b>Our history</b>From 1816 to today</span></a><a class="exc" href="#our-area" data-for="our-area"><img src="area-canal.jpg" alt=""><span><b>Our area</b>Canals, coal and Lady Godiva</span></a><a class="exc" href="#hall-hire" data-for="hall-hire"><img src="hall-concert.jpg" alt=""><span><b>Hall hire</b>Space for your group</span></a><a class="exc" href="#visit" data-for="visit"><img src="church-front.png" alt=""><span><b>Visit us</b>Find us and get in touch</span></a></div></div></section>
 <section class="band cta">
   <div class="wrap">
@@ -1127,7 +1185,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 <footer>
   <div class="wrap">
     <div style="display:flex;gap:16px;align-items:center"><img src="logo.png" alt="Lentons Lane Baptist Church logo" width="120" height="93" style="height:auto;background:#fff;border-radius:12px;padding:6px;flex:none"><div><b>Lentons Lane Baptist Church</b><br>Lentons Lane, Aldermans Green, Coventry CV2 1NY</div></div>
-    <div>Sunday service 10–11am · All are welcome<br>lentonslanebaptistchurch@gmail.com<br><a href="https://www.facebook.com/LentonsLaneBaptistChurch/" style="color:#d8f0c6;font-weight:700">Follow us on Facebook</a></div>
+    <div>Sunday service 10–11am · All are welcome<br>lentonslanebaptistchurch@gmail.com<br><a href="https://www.facebook.com/LentonsLaneBaptistChurch/" style="color:#d8f0c6;font-weight:700">Follow us on Facebook</a><div class="flinks"><a href="#privacy">Privacy notice</a></div></div>
   </div>
 </footer>
 
@@ -1270,7 +1328,7 @@ if(cmp&&cr)cr.addEventListener("input",()=>cmp.style.setProperty("--x",cr.value+
 }
 
 {
-const PAGES=["home","whats-on","families","faith","sermons","stories","hymns","about","history","our-area","hall-hire","visit"];
+const PAGES=["home","whats-on","families","faith","sermons","stories","hymns","about","history","our-area","hall-hire","visit","privacy"];
 const secs=[...document.querySelectorAll("[data-page]")],links=[...document.querySelectorAll("#links a")],exc=[...document.querySelectorAll(".exc")];
 let cur="";
 const show=(pg)=>{if(pg===cur)return;cur=pg;secs.forEach(el=>el.hidden=el.dataset.page!==pg);

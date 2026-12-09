@@ -1,5 +1,5 @@
 // Lentons Lane Baptist Church - lets the website work like an app and open without a signal.
-const CACHE = "llbc-v2";
+const CACHE = "llbc-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "tree.png", "icon-192.png", "icon-512.png", "hero.jpg", "church-front.png", "church-inside.png"];
 
 self.addEventListener("install", e => {
