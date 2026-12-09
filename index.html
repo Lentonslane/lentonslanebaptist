@@ -511,7 +511,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 .cu summary::-webkit-details-marker{display:none}
 .cu .d{background:#2f8240;color:#fff;border-radius:12px;text-align:center;padding:7px 2px;font-weight:800;line-height:1.1;font-size:12px;text-transform:uppercase}
 .cu .d big{display:block;font:400 24px "DM Serif Display",Georgia,serif;text-transform:none}
-.cu .ic{width:58px;height:58px;border-radius:50%;object-fit:cover;background:var(--mint);border:3px solid #e6f2dc}
+.cu .ic{width:58px;height:58px;transform:scale(1.12);border-radius:50%;object-fit:cover;background:var(--mint);border:3px solid #e6f2dc}
 .cu .t b{display:block;font-size:16px}.cu .t small{display:block;color:#4f6656;font-size:14px;margin-top:2px}
 .cu .t .spec{display:inline-block;background:#fff4c9;color:#6b5200;border-radius:99px;font-size:11px;font-weight:800;padding:2px 8px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
 .cu .chev{width:22px;height:22px;color:#2f8240;transition:transform .2s}
@@ -524,7 +524,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 .cuempty{background:#fff;border-radius:16px;padding:16px 18px;color:#4f6656}
 @media(max-width:980px){.cuhome{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cu{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.cu summary{grid-template-columns:54px 46px minmax(0,1fr) 20px;gap:10px;padding:10px 12px}.cu .ic{width:46px;height:46px}}
+@media(max-width:420px){.cu summary{grid-template-columns:50px 58px minmax(0,1fr) 18px;gap:9px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -1454,9 +1454,9 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventLi
 var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 var LOC="Lentons Lane Baptist Church, Lentons Lane, Coventry CV2 1NY";
 // Event pictures. Swap a file name here when a new picture is added.
-var ICONS=[[/christmas|carol|nativity|advent/i,"christmas.jpg"],[/easter|maundy|good friday|palm/i,"easter.jpg"],[/harvest/i,"harvest.jpg"],[/fete|fair|stall/i,"fete.jpg"],[/song|sing|concert|music|band/i,"hall-concert.jpg"],[/lunch|supper|tea|coffee|breakfast|meal/i,"welcome.jpg"],[/sunday service|service|worship/i,"church-inside.png"]];
+var ICONS=[[/song|sing|concert|music|band/i,"ev-songs.jpg"],[/christmas|carol|nativity|advent/i,"ev-christmas.jpg"],[/easter|maundy|good friday|palm/i,"ev-easter.jpg"],[/harvest/i,"ev-harvest.jpg"],[/fete|fair|stall/i,"ev-fete.jpg"],[/lunch|supper|tea|coffee|breakfast|meal/i,"ev-meal.jpg"],[/sunday service|service|worship/i,"ev-sunday.jpg"]];
 var ABOUT={sunday:"Our weekly service with hymns, prayer, a Bible reading and a message. Afterwards there is tea, coffee and a chat in the hall. Everyone is welcome, and there's no need to book."};
-function icon(t){for(var i=0;i<ICONS.length;i++)if(ICONS[i][0].test(t))return ICONS[i][1];return"church-front.png"}
+function icon(t){for(var i=0;i<ICONS.length;i++)if(ICONS[i][0].test(t))return ICONS[i][1];return"ev-general.jpg"}
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function t12(h){if(!h)return"";var p=h.split(":"),H=+p[0],m=p[1];return(H%12||12)+(m!=="00"?":"+m:"")+(H<12?"am":"pm")}
 function gcal(e){var d=e.date.replace(/-/g,""),dates;if(e.start){dates=d+"T"+e.start.replace(":","")+"00/"+d+"T"+(e.end||e.start).replace(":","")+"00"}else{var n=new Date(e.date+"T12:00:00");n.setDate(n.getDate()+1);dates=d+"/"+n.toISOString().slice(0,10).replace(/-/g,"")}
