@@ -74,7 +74,15 @@ for e in events:
 out.sort(key=lambda i: (i["date"], i["start"]))
 res = {"updated": now.strftime("%Y-%m-%d"), "events": out}
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-with open(os.path.join(root, "events.json"), "w") as f:
+target = os.path.join(root, "events.json")
+try:
+    old = [i for i in json.load(open(target))["events"] if i["date"] >= now.strftime("%Y-%m-%d")]
+except Exception:
+    old = None
+if old == out:
+    print("NO CHANGE: upcoming events are the same as on the website, events.json left as it is.")
+    sys.exit(0)
+with open(target, "w") as f:
     json.dump(res, f, ensure_ascii=False, indent=1)
 for i in out: print(i["date"], i["start"], i["kind"], i["title"], "|", i["who"])
 print(f"{len(out)} events written to events.json")
