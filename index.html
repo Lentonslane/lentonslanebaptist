@@ -216,7 +216,7 @@ footer b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:
 .cmp .l{left:10px}.cmp .r{right:10px}
 .cmp figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(28,51,34,.8);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.fx.snow i svg{animation-duration:4s}
+.fx.snow i svg{animation-duration:4s}.fx i.dot{filter:drop-shadow(0 0 2px rgba(120,160,190,.6))}@media(max-width:900px){.fx i.dot{display:block!important}}
 .wkhead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
 .wkhead .key{margin:0;justify-self:end}@media(max-width:760px){.wkhead{grid-template-columns:minmax(0,1fr)}.wkhead .key{justify-self:start}}
 
@@ -534,9 +534,79 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 .priv .pbox{background:var(--panel);border:1px solid var(--line);border-left:5px solid #2f8240;border-radius:16px;padding:16px 20px;margin:18px 0}
 .priv .upd{color:#4f6656;font-size:15px}
 footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
+.advent{background:linear-gradient(160deg,#1f5a2b,#2f8240 60%,#3d9450);color:#fff;position:relative;overflow:hidden}
+.advent:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 1.5px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:90px 90px,130px 130px,70px 70px;pointer-events:none}
+.advent .wrap{position:relative}.advent h2{color:#fff}.advent p.lead{color:#e6f4dc;max-width:40em}
+.advgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:dense;gap:10px;margin-top:22px}
+.ad{position:relative;aspect-ratio:1;perspective:700px;border:0;padding:0;background:none;cursor:pointer;border-radius:12px}
+.ad.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.ad .in{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#fffaf0}
+.ad .in img{width:100%;height:100%;object-fit:cover}
+.ad .door{position:absolute;inset:0;border-radius:12px;background:#fbf6e9;border:2px solid #e9d9a8;display:grid;place-items:center;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.3,1),box-shadow .3s;box-shadow:0 4px 10px rgba(0,0,0,.18);backface-visibility:hidden;color:#1f5a2b}
+.ad .door b{font:400 clamp(22px,3.2vw,34px) "DM Serif Display",Georgia,serif}
+.ad.big .door b{font-size:clamp(34px,5vw,56px)}
+.ad .door small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:#8a6d1d}
+.ad .door:after{content:"";position:absolute;right:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#c9a227}
+.ad.today .door{box-shadow:0 0 0 3px #f4d35e,0 0 24px rgba(244,211,94,.7)}
+.ad.open .door{transform:rotateY(-105deg);box-shadow:none}
+.ad.locked .door{background:#f3efe3;color:#7a8f7f}
+.ad.shake{animation:adshake .4s}
+@keyframes adshake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.advmsg{min-height:1.5em;margin-top:12px;color:#fff6cc;font-weight:700}
+.advd{border:0;border-radius:22px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 30px 60px rgba(0,0,0,.35);background:#fffdf7;color:#1c3322}
+.advd::backdrop{background:rgba(20,40,25,.55)}
+.advd img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.advd .bx{padding:18px 22px 22px}.advd .dn{color:#2f8240;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.advd h3{font:400 30px "DM Serif Display",Georgia,serif;margin:4px 0 10px}
+.advd blockquote{margin:0;font:italic 20px/1.5 "DM Serif Display",Georgia,serif;color:#1f5a2b}
+.advd cite{display:block;margin:8px 0 12px;font-style:normal;font-weight:700;font-size:14px}
+.advd cite a{color:#2f8240}
+.advd .th{margin:0 0 16px;font-size:16px}
+.advd .cl{border:0;background:#2f8240;color:#fff;border-radius:999px;padding:10px 20px;font:700 15px Figtree,sans-serif;cursor:pointer}
+@media(max-width:700px){.advgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.ad .door small{display:none}}
+@media(prefers-reduced-motion:reduce){.ad .door{transition:none}.ad.shake{animation:none}}
+.grow{position:fixed;inset:0;z-index:9999;background:#f7faf2;display:grid;place-items:center;align-content:center;gap:16px;transition:opacity .6s ease,visibility .6s;cursor:pointer}
+.grow.out{opacity:0;visibility:hidden}
+.grow .gt{position:relative;width:min(46vw,210px);aspect-ratio:383/450}
+.grow .gt img{position:absolute;inset:0;width:100%;height:100%}
+.grow .tk{clip-path:inset(100% 0 0 0);animation:gtk .8s cubic-bezier(.3,.6,.3,1) forwards}
+.grow .lf{transform:scale(0) rotate(-25deg);transform-origin:var(--ox) var(--oy);opacity:0;animation:glf .5s cubic-bezier(.3,1.5,.5,1) var(--d) forwards}
+.grow .gn{font:400 clamp(26px,6vw,38px) "DM Serif Display",Georgia,serif;color:#1f5a2b;text-align:center;opacity:0;transform:translateY(8px);animation:gnm .6s ease 1.5s forwards}
+.grow .gn small{display:block;font:700 15px Figtree,sans-serif;color:#2f8240;letter-spacing:.04em}
+@keyframes gtk{to{clip-path:inset(0 0 0 0)}}
+@keyframes glf{to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes gnm{to{opacity:1;transform:none}}
+.candle{background:radial-gradient(ellipse at 30% 60%,#3a2a14 0%,#1d1a12 55%,#141611 100%);color:#f6eedb}
+.candle .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.candle h2{color:#fff6dc}.candle p{color:#e9dfc6}
+.cstage{position:relative;width:170px;height:260px;margin:0 auto}
+.cglow{position:absolute;left:50%;top:40px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.45),rgba(255,170,60,.12) 45%,transparent 70%);opacity:0;transition:opacity 1.2s}
+.cwax{position:absolute;left:50%;bottom:14px;width:64px;height:150px;margin-left:-32px;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#efe4cc,#fffaf0 40%,#e8dcc0);box-shadow:inset 0 6px 0 rgba(0,0,0,.05)}
+.cwax:before{content:"";position:absolute;left:10px;top:-2px;width:14px;height:26px;border-radius:0 0 8px 8px;background:#fffaf0}
+.cwick{position:absolute;left:50%;bottom:162px;width:3px;height:14px;margin-left:-1.5px;background:#3b2f22;border-radius:2px}
+.cdish{position:absolute;left:50%;bottom:4px;width:120px;height:18px;margin-left:-60px;border-radius:50%;background:linear-gradient(#c9a35a,#8a6a2e)}
+.cflame{position:absolute;left:50%;bottom:170px;width:26px;height:52px;margin-left:-13px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#fff3b0 25%,#ffc14d 55%,rgba(255,120,30,.85) 80%,transparent 100%);transform-origin:50% 90%;transform:scale(0);opacity:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .4s;filter:blur(.4px)}
+.candle.lit .cflame{transform:scale(1);opacity:1;animation:flick 2.6s ease-in-out .6s infinite}
+.candle.lit .cglow{opacity:1;animation:glowp 3s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.04,.96) rotate(-2deg)}50%{transform:scale(.97,1.05) rotate(1.5deg)}75%{transform:scale(1.03,.98) rotate(-1deg)}}
+@keyframes glowp{50%{opacity:.8}}
+#clight{border:0;font:inherit;font-weight:800;cursor:pointer;background:#f4d35e;color:#3a2a14}
+#clight[disabled]{opacity:.85;cursor:default}
+.ccount{font-weight:700;color:#f4d35e;min-height:1.4em}
+.cpray{font-style:italic;border-left:3px solid #f4d35e;padding-left:14px;margin-top:16px}
+@media(max-width:760px){.candle .wrap{grid-template-columns:minmax(0,1fr);gap:10px;text-align:center}.cpray{text-align:left}}
+@media(prefers-reduced-motion:reduce){.candle.lit .cflame,.candle.lit .cglow{animation:none}}
 </style>
 </head>
 <body>
+<div class="grow" id="grow" hidden aria-hidden="true"><div class="gt"><img src="tree/t0.webp" alt="" class="tk" style="--ox:43.9%;--oy:72.6%;--d:0.00s"><img src="tree/t1.webp" alt="" class="lf" style="--ox:22.8%;--oy:62.1%;--d:0.55s"><img src="tree/t2.webp" alt="" class="lf" style="--ox:70.5%;--oy:53.8%;--d:0.64s"><img src="tree/t3.webp" alt="" class="lf" style="--ox:8.9%;--oy:48.2%;--d:0.73s"><img src="tree/t4.webp" alt="" class="lf" style="--ox:26.7%;--oy:45.7%;--d:0.82s"><img src="tree/t5.webp" alt="" class="lf" style="--ox:82.1%;--oy:42.4%;--d:0.91s"><img src="tree/t6.webp" alt="" class="lf" style="--ox:53.2%;--oy:33.1%;--d:1.00s"><img src="tree/t7.webp" alt="" class="lf" style="--ox:8.7%;--oy:31.5%;--d:1.09s"><img src="tree/t8.webp" alt="" class="lf" style="--ox:89.9%;--oy:26.8%;--d:1.18s"><img src="tree/t9.webp" alt="" class="lf" style="--ox:71.5%;--oy:25.8%;--d:1.27s"><img src="tree/t10.webp" alt="" class="lf" style="--ox:23.4%;--oy:22.3%;--d:1.36s"><img src="tree/t11.webp" alt="" class="lf" style="--ox:42.2%;--oy:21.6%;--d:1.45s"><img src="tree/t12.webp" alt="" class="lf" style="--ox:60.7%;--oy:10.9%;--d:1.54s"></div><div class="gn">Lentons Lane<small>Baptist Church</small></div></div>
+<script>
+(function(){var g=document.getElementById("grow");if(!g)return;var seen=false;try{seen=sessionStorage.getItem("llbc-grow")==="1"}catch(e){}
+if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{sessionStorage.setItem("llbc-grow","1")}catch(e){}
+g.hidden=false;var done=false;function end(){if(done)return;done=true;g.classList.add("out");setTimeout(function(){g.remove()},700)}
+g.addEventListener("click",end);setTimeout(end,2700);})();
+</script>
+
 <nav id="nav" aria-label="Main">
   <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: Christmas songs on Saturday 19 December at 2pm, and our Christmas Day service at 10am. All welcome!</b><b class="sm">Christmas songs 19 Dec, Christmas Day 10am</b> <a href="#coming"><span class="lg">Find out more</span><span class="sm">More</span></a></div>
   <div class="wrap">
@@ -589,6 +659,16 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 </section>
 
 
+<section class="band advent" id="advent" data-page="home" hidden>
+  <div class="wrap">
+    <h2>Our Advent calendar</h2>
+    <p class="lead">A window a day, all the way to Christmas. Open today's door for a Bible verse and a thought for the day. Doors open from the 1st to the 25th of December.</p>
+    <div class="advgrid" id="advgrid"></div>
+    <p class="advmsg" id="advmsg" aria-live="polite"></p>
+  </div>
+  <dialog class="advd" id="advd" aria-labelledby="advh"><img id="advimg" src="" alt=""><div class="bx"><div class="dn" id="advdn"></div><h3 id="advh"></h3><blockquote id="advq"></blockquote><cite id="advc"></cite><p class="th" id="advt"></p><button type="button" class="cl" id="advx">Close</button></div></dialog>
+</section>
+
 <section class="band" id="next-up" data-page="home" style="padding-top:0">
   <div class="wrap">
     <h2>Coming up at Lentons Lane</h2>
@@ -609,6 +689,20 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
     </div>
   </div>
 </section>
+
+<section class="band candle" id="candle" data-page="home">
+  <div class="wrap">
+    <div class="cstage" aria-hidden="true"><span class="cglow"></span><span class="cdish"></span><span class="cwax"></span><span class="cwick"></span><span class="cflame"></span></div>
+    <div>
+      <h2>Light a candle</h2>
+      <p>Wherever you are, you can light a candle with us. Think of someone you love, something that worries you, or something you are thankful for, and bring it to God.</p>
+      <p><button type="button" class="btn" id="clight">Light a candle</button></p>
+      <p class="ccount" id="ccount" aria-live="polite"></p>
+      <p class="cpray" id="cpray" hidden>Lord Jesus, light of the world, shine into the places I am thinking of now. Bring your peace, your comfort and your hope. Amen.</p>
+    </div>
+  </div>
+</section>
+
 
 <section class="band" id="expect" data-page="home">
   <div class="wrap">
@@ -1147,7 +1241,9 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
     <ul>
       <li>which Bible reading plan you chose and the days you have ticked off;</li>
       <li>your preferred text size for the hymns;</li>
-      <li>whether you chose to show our Facebook posts.</li>
+      <li>whether you chose to show our Facebook posts;</li>
+      <li>which Advent calendar doors you have opened;</li>
+      <li>whether you lit a candle today, so the count isn’t added twice.</li>
     </ul>
     <p>You can clear these at any time by clearing your browser's site data. We use no tracking or advertising cookies.</p>
 
@@ -1190,6 +1286,7 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 </footer>
 
 <script>
+
 {
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const days=[
@@ -1319,8 +1416,12 @@ const season=M===11?"christmas":(dE>-14&&dE<8)?"easter":M===8?"harvest":"";
 const hi=document.getElementById("heroimg");
 if(hi&&(season==="christmas"||season==="easter")){const alt=new Image();alt.onload=()=>{hi.src=alt.src};alt.src="hero-"+season+".jpg"}
 const fx=document.querySelector(".fx");
-if(fx&&season==="christmas"){fx.classList.add("snow");fx.querySelectorAll("i").forEach((el,k)=>{el.style.color="#8fbfdc";el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></svg>'})}
-if(fx&&season==="harvest"){const au=["#c97b2e","#d9a33e","#a9562b","#e0b04a"];fx.querySelectorAll("i").forEach((el,k)=>el.style.color=au[k%4])}
+if(fx){const flake='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></svg>',dot='<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="currentColor"/></svg>',petal='<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><ellipse cx="10" cy="5" rx="3.6" ry="5"/><ellipse cx="15" cy="9" rx="3.6" ry="5" transform="rotate(72 15 9)"/><ellipse cx="13" cy="15" rx="3.6" ry="5" transform="rotate(144 13 15)"/><ellipse cx="7" cy="15" rx="3.6" ry="5" transform="rotate(216 7 15)"/><ellipse cx="5" cy="9" rx="3.6" ry="5" transform="rotate(288 5 9)"/></g><circle cx="10" cy="10" r="2.2" fill="#f4d35e"/></svg>';
+const wint=M===11||M<=1,spring=M>=2&&M<=4,autumn=M>=8&&M<=10;
+const base=[...fx.querySelectorAll("i")];
+if(wint){fx.classList.add("snow");for(let k=0;k<10;k++){const el=document.createElement("i");el.style.cssText="left:"+(6+Math.random()*90)+"%;animation-delay:-"+(Math.random()*14).toFixed(1)+"s;animation-duration:"+(10+Math.random()*8).toFixed(1)+"s;--s:"+(0.35+Math.random()*0.35).toFixed(2)+";color:#ffffff;opacity:.9";el.className="dot";el.innerHTML=dot;fx.appendChild(el)}base.forEach(el=>{el.style.color="#8fbfdc";el.innerHTML=flake})}
+else if(spring){const pk=["#f6c1d0","#f9d7e0","#f2a7bd","#fbe3ea"];base.forEach((el,k)=>{el.style.color=pk[k%4];el.innerHTML=petal})}
+else if(autumn){const au=["#c97b2e","#d9a33e","#a9562b","#e0b04a"];base.forEach((el,k)=>el.style.color=au[k%4])}}
 const xb=document.getElementById("xmas");if(xb&&M===11&&now.getDate()<=26){xb.hidden=false;document.body.classList.add("xm")}
 // compare slider
 const cmp=document.getElementById("cmp"),cr=document.getElementById("cmpr");
@@ -1535,6 +1636,40 @@ var home=up.filter(function(e){return e.kind==="special"}).slice(0,2);up.forEach
 var none='<p class="cuempty">Every Sunday at 10am, everyone is welcome. Special events will appear here soon.</p>';
 if(boxes[0])boxes[0].innerHTML=home.length?home.map(card).join(""):none;boxes[1].innerHTML=all.length?all.map(card).join(""):none;}
 fetch("events.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){show(d.events||[])}).catch(function(){show([])});})();
+
+(function(){var sec=document.getElementById("advent");if(!sec)return;var AD=[["The light is coming", "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.", "Isaiah 9:2", "Advent begins in the dark, waiting for the light. Whatever darkness you carry today, the light is on its way.", "d1"], ["A sign from God", "Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel.", "Isaiah 7:14", "Immanuel means “God with us”. Not far away, but here.", "wreath"], ["Little Bethlehem", "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel.", "Micah 5:2", "God loves to do great things in small places. Even little chapels on country lanes.", "star"], ["Prepare the way", "The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God.", "Isaiah 40:3", "What could you clear away this week to make room for God?", "d4"], ["A shoot from the stump", "And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots.", "Isaiah 11:1", "From what looked like an old dead stump, new life grows. Like the tree in our church logo.", "d5"], ["A prayer answered", "But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.", "Luke 1:13", "Zacharias and Elisabeth had prayed for years. God had not forgotten them, and he has not forgotten you.", "d6"], ["Fear not, Mary", "And the angel said unto her, Fear not, Mary: for thou hast found favour with God.", "Luke 1:30", "The first words of the Christmas message are so often “Fear not”.", "d7"], ["Nothing impossible", "For with God nothing shall be impossible.", "Luke 1:37", "Is there something you have stopped hoping for? Bring it to God again today.", "d8"], ["Yes to God", "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word.", "Luke 1:38", "Mary’s simple yes changed the world.", "d9"], ["Mary’s song", "And Mary said, My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour.", "Luke 1:46–47", "Take a moment to name three things you can thank God for today.", "d10"], ["His name is Jesus", "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.", "Matthew 1:21", "The name Jesus means “the Lord saves”.", "d11"], ["God with us", "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.", "Matthew 1:23", "Whatever today holds, you are not on your own.", "d12"], ["The journey begins", "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed.", "Luke 2:1", "God’s plan was at work even in a tax form.", "d13"], ["The road to Bethlehem", "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem.", "Luke 2:4", "A long, tiring journey. God walks with us on the hard roads too.", "donkey"], ["No room at the inn", "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.", "Luke 2:7", "The King of all the world, born among the animals. There is always room for you with him.", "d15"], ["Shepherds by night", "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.", "Luke 2:8", "The good news came first to ordinary working people on the night shift.", "shepherds"], ["Good tidings", "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.", "Luke 2:10", "All people. That includes you.", "d17"], ["A Saviour is born", "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.", "Luke 2:11", "Unto you. Christmas is a gift with your name on it.", "manger"], ["Glory to God", "Glory to God in the highest, and on earth peace, good will toward men.", "Luke 2:14", "Pray for peace today, in our homes, our streets and our world.", "dove"], ["They came with haste", "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.", "Luke 2:16", "The shepherds didn’t wait. Who could you invite to church this Christmas?", "d20"], ["Treasured in her heart", "But Mary kept all these things, and pondered them in her heart.", "Luke 2:19", "In the busy days before Christmas, find a quiet moment to ponder.", "d21"], ["Following a star", "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.", "Matthew 2:2", "The wise men travelled a long way to find Jesus. He is closer to us than that.", "d22"], ["Exceeding great joy", "When they saw the star, they rejoiced with exceeding great joy.", "Matthew 2:10", "Joy is coming. Look out for one small joy today.", "gifts"], ["The Word made flesh", "And the Word was made flesh, and dwelt among us, full of grace and truth.", "John 1:14", "Christmas Eve. God came to live among us, full of grace and truth.", "d24"], ["Happy Christmas!", "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.", "Isaiah 9:6", "Happy Christmas from all of us at Lentons Lane! Join us for our Christmas Day service at 10am.", "d25"]];
+// Pictures for the doors. When a new adv-*.jpg is added, put its name in HAVE.
+var HAVE=["wreath","star","manger","shepherds","gifts","donkey","dove"];
+var FALL={d1:"adv-star.jpg",d4:"adv-donkey.jpg",d5:"adv-wreath.jpg",d6:"adv-star.jpg",d7:"adv-dove.jpg",d8:"adv-wreath.jpg",d9:"adv-donkey.jpg",d10:"adv-dove.jpg",d11:"adv-manger.jpg",d12:"adv-wreath.jpg",d13:"adv-donkey.jpg",d15:"adv-manger.jpg",d17:"adv-shepherds.jpg",d20:"adv-manger.jpg",d21:"adv-wreath.jpg",d22:"adv-star.jpg",d24:"adv-manger.jpg",d25:"adv-gifts.jpg"};
+function pic(k){return HAVE.indexOf(k)>=0?"adv-"+k+".jpg":(FALL[k]||"adv-wreath.jpg")}
+var now=new Date(),y=now.getMonth()===0?now.getFullYear()-1:now.getFullYear(),M=now.getMonth(),dd=now.getDate();
+var show=(M===11)||(M===10&&dd>=24)||(M===0&&dd<=6);if(!show)return;sec.hidden=false;
+var today=M===11?dd:(M===0?31:0);
+var ORDER=[14,3,21,8,25,1,17,10,5,23,12,19,2,16,7,22,11,4,20,9,15,24,6,18,13];
+var key="llbc-adv-"+y,opened=[];try{opened=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(opened))}catch(e){}}
+var grid=document.getElementById("advgrid"),msg=document.getElementById("advmsg"),dlg=document.getElementById("advd");
+grid.innerHTML=ORDER.map(function(n){var d=AD[n-1];var st=n<=today?(opened.indexOf(n)>=0?" open":""):" locked";return'<button type="button" class="ad'+(n===25?" big":"")+st+(n===today?" today":"")+'" data-n="'+n+'" aria-label="Door '+n+(n>today?", opens on '+n+' December":"")+'"><span class="in"><img src="'+pic(d[4])+'" alt="" loading="lazy"></span><span class="door"><b>'+n+'</b>'+(n===25?'<small>Christmas Day</small>':'')+'</span></button>'}).join("");
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function show1(n){var d=AD[n-1];document.getElementById("advimg").src=pic(d[4]);document.getElementById("advdn").textContent=n+" December";document.getElementById("advh").textContent=d[0];document.getElementById("advq").textContent="“"+d[1]+"”";
+document.getElementById("advc").innerHTML='<a href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(d[2])+'&version=KJV" target="_blank" rel="noopener">'+esc(d[2])+'</a> (King James Version)';document.getElementById("advt").textContent=d[3];
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+grid.addEventListener("click",function(e){var b=e.target.closest(".ad");if(!b)return;var n=+b.dataset.n;
+if(n>today){msg.textContent="Not yet! Door "+n+" opens on "+n+" December.";b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");return}
+msg.textContent="";if(b.classList.contains("open")){show1(n);return}
+b.classList.add("open");if(opened.indexOf(n)<0){opened.push(n);save()}
+setTimeout(function(){show1(n)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:650)});
+document.getElementById("advx").onclick=function(){dlg.close?dlg.close():dlg.removeAttribute("open")};
+dlg.addEventListener("click",function(e){if(e.target===dlg&&dlg.close)dlg.close()});})();
+
+(function(){var sec=document.getElementById("candle");if(!sec)return;var b=document.getElementById("clight"),c=document.getElementById("ccount"),pr=document.getElementById("cpray");
+var today=new Date().toISOString().slice(0,10),lit=false;try{lit=localStorage.getItem("llbc-candle")===today}catch(e){}
+function say(n,mine){if(typeof n!=="number")return;c.textContent=n===1?(mine?"Yours is the first candle lit this week.":"1 candle lit this week."):n+" candles lit this week"+(mine?", including yours.":".")}
+function on(){sec.classList.add("lit");b.disabled=true;b.textContent="Your candle is lit";pr.hidden=false}
+if(lit)on();
+fetch("/api/candles",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)say(d.count,lit)}).catch(function(){});
+b.addEventListener("click",function(){if(lit)return;lit=true;on();try{localStorage.setItem("llbc-candle",today)}catch(e){}
+fetch("/api/candles",{method:"POST"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)say(d.count,true)}).catch(function(){})});})();
 </script>
 </body>
 </html>

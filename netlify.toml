@@ -1,0 +1,7 @@
+# The website is plain files in this folder; there is nothing to build.
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"

@@ -1,0 +1,9 @@
+{
+  "name": "lentonslanebaptist",
+  "private": true,
+  "description": "Lentons Lane Baptist Church website. The site itself has no build step; this file only lists what the 'light a candle' function needs.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
