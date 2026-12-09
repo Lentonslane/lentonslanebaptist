@@ -1,0 +1,22 @@
+{
+  "name": "Lentons Lane Baptist Church",
+  "short_name": "Lentons Lane",
+  "description": "Services, sermons, daily prayers, hymns and news from Lentons Lane Baptist Church, Aldermans Green, Coventry.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7faf2",
+  "theme_color": "#2f8240",
+  "lang": "en-GB",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Prayer of the day", "url": "./#prayer-calendar", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Sermons", "url": "./#sermons", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "What's on", "url": "./#whats-on", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Hymns", "url": "./#hymns", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

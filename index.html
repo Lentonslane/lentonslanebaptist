@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lentons Lane Baptist Church</title>
 <link rel="icon" href="tree.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f8240">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lentons Lane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -487,6 +494,16 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 @media(max-width:900px){.serm-feat{grid-template-columns:minmax(0,1fr)}.slist{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.sitem{grid-template-columns:50px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.sitem .sbtn{padding:8px 12px}}
 .smore{display:block;margin:16px auto 0;border:2px solid #2f8240;background:transparent;color:#2f8240;border-radius:999px;padding:10px 20px;font:700 15px Figtree,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+.appband{background:linear-gradient(135deg,#e6f2dc,#f3f8ec)}
+.appw{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.appw .appicon{width:120px;height:120px;border-radius:28px;box-shadow:0 14px 30px rgba(31,90,43,.18);background:#fff}
+.appw ul{margin:10px 0 0;padding-left:20px}.appw li{margin:4px 0}
+.apphow{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.apphow h3{margin:0 0 8px;font:700 17px Figtree,sans-serif}.apphow ol{margin:0;padding-left:22px}.apphow li{margin:6px 0}
+.apphow .shr{display:inline-block;vertical-align:-3px;width:18px;height:18px;color:#2f8240}
+#appinstall{border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+@media(max-width:900px){.appw{grid-template-columns:minmax(0,1fr);gap:18px}.appw .appicon{width:84px;height:84px;border-radius:20px}}
 </style>
 </head>
 <body>
@@ -646,6 +663,24 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
     </div>
   </div>
 </section>
+
+<section class="band appband" id="app" data-page="home">
+  <div class="wrap appw">
+    <img class="appicon" src="icon-192.png" alt="The Lentons Lane app icon: our green tree">
+    <div>
+      <h2>Lentons Lane on your phone</h2>
+      <p>Add our church to your home screen and open it like an app, with one tap.</p>
+      <ul><li>Today's prayer and Bible verse</li><li>Sunday sermons to watch again</li><li>What's on, hymns in large print and directions</li><li>Opens even with a poor signal</li></ul>
+    </div>
+    <div class="apphow" id="apphow">
+      <div data-os="android"><h3>On Android</h3><ol><li>Open this website in Chrome.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to home screen</b> or <b>Install app</b>.</li></ol></div>
+      <div data-os="ios" style="margin-top:14px"><h3>On iPhone or iPad</h3><ol><li>Open this website in Safari.</li><li>Tap the Share button <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> at the bottom.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+      <button type="button" class="btn" id="appinstall" hidden>Add to my phone</button>
+      <p id="appdone" hidden style="margin:0"><b>You're using the Lentons Lane app.</b> Thank you for keeping in touch!</p>
+    </div>
+  </div>
+</section>
+
 
 
 <section class="band year" id="year" data-page="whats-on">
@@ -1377,6 +1412,17 @@ var names=["All"];SM.forEach(function(s){if(names.indexOf(s[5])<0)names.push(s[5
 fil.innerHTML=names.map(function(n){return'<button type="button" aria-pressed="'+(n==="All")+'">'+esc(n==="All"?"All sermons":n)+'</button>'}).join("");
 [].forEach.call(fil.children,function(b,i){b.onclick=function(){ser=names[i];more=false;[].forEach.call(fil.children,function(x){x.setAttribute("aria-pressed",x===b)});render();}});
 startBtn(cur);showInfo(cur,true);render();})();
+
+(function(){var btn=document.getElementById("appinstall"),how=document.getElementById("apphow"),done=document.getElementById("appdone"),ev=null;if(!how)return;
+var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),andr=/android/i.test(ua);
+var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+function only(os){[].forEach.call(how.querySelectorAll("[data-os]"),function(d){d.hidden=d.dataset.os!==os;d.style.marginTop="0"})}
+if(standalone){[].forEach.call(how.querySelectorAll("[data-os]"),function(d){d.hidden=true});done.hidden=false;}
+else if(ios)only("ios");else if(andr)only("android");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;if(!standalone)btn.hidden=false;});
+btn.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.finally(function(){ev=null;btn.hidden=true;});});
+window.addEventListener("appinstalled",function(){btn.hidden=true;});
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}})();
 </script>
 </body>
 </html>
