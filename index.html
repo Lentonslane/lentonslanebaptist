@@ -455,6 +455,13 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 @media(max-width:700px){.find .wrap{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.months{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.stat{padding:14px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow{animation:none}}
+.fbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:34px;align-items:start}
+.fbbox{background:light-dark(#fff,#1e1620);border:1px solid var(--line);border-radius:22px;min-height:300px;display:grid;place-items:center;overflow:hidden;text-align:center;padding:0}
+.fbbox .fbph{padding:34px 26px}.fbbox .fbph svg{width:54px;height:54px;color:#1877f2;margin-bottom:10px}
+.fbbox iframe{width:100%;height:620px;border:0;display:block;background:#fff}
+#fbshow{border:0;font:inherit;font-weight:700;cursor:pointer}
+.fbsmall{font-size:.9rem;opacity:.8;margin-top:12px}
+@media(max-width:860px){.fbw{grid-template-columns:minmax(0,1fr);gap:20px}.fbbox iframe{height:560px}}
 </style>
 </head>
 <body>
@@ -595,6 +602,25 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
     </div>
   </div>
 </section>
+
+<section class="band fb" id="facebook" data-page="home" style="padding-top:0">
+  <div class="wrap fbw">
+    <div>
+      <h2>Latest news from Facebook</h2>
+      <p>We share news, photos and reminders on our Facebook page first. See what's been happening at Lentons Lane this week.</p>
+      <p><a class="btn ghost" href="https://www.facebook.com/LentonsLaneBaptistChurch/" target="_blank" rel="noopener" style="color:var(--brick)">Open our Facebook page</a></p>
+    </div>
+    <div class="fbbox" id="fbbox">
+      <div class="fbph">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+        <p style="margin:0 0 16px"><b>See our latest posts here</b></p>
+        <button type="button" class="btn" id="fbshow">Show our latest Facebook posts</button>
+        <p class="fbsmall">This loads content from Facebook, which may set cookies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="band year" id="year" data-page="whats-on">
   <div class="wrap">
@@ -1284,6 +1310,12 @@ document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>
 addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open"))mb.click()});
 const onS=()=>nav.classList.toggle("solid",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
 }
+
+(function(){var b=document.getElementById("fbshow"),box=document.getElementById("fbbox");if(!b||!box)return;
+function load(){var w=Math.min(500,Math.max(280,Math.round(box.clientWidth||500)));var u="https://www.facebook.com/plugins/page.php?href="+encodeURIComponent("https://www.facebook.com/LentonsLaneBaptistChurch/")+"&tabs=timeline&width="+w+"&height=620&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false";
+box.innerHTML='<iframe title="Lentons Lane Baptist Church on Facebook" src="'+u+'" loading="lazy" scrolling="yes" allow="encrypted-media"></iframe>';}
+b.addEventListener("click",function(){try{localStorage.setItem("llbc-fb","1")}catch(e){}load();});
+try{if(localStorage.getItem("llbc-fb")==="1")load();}catch(e){}})();
 </script>
 </body>
 </html>
