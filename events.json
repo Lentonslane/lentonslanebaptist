@@ -1,0 +1,140 @@
+{
+ "updated": "2026-12-09",
+ "events": [
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "Ralph Hanger",
+   "date": "2026-12-13",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "special",
+   "title": "Christmas songs",
+   "who": "",
+   "date": "2026-12-19",
+   "start": "14:00",
+   "end": "16:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "Barry Keegan",
+   "date": "2026-12-20",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "special",
+   "title": "Christmas Day service",
+   "who": "Barry Keegan",
+   "date": "2026-12-25",
+   "start": "10:00",
+   "end": "10:30",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "Susan Cunningham",
+   "date": "2026-12-27",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-01-03",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-01-10",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-01-17",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-01-24",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-01-31",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-02-07",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-02-14",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-02-21",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-02-28",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-03-07",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  }
+ ]
+}

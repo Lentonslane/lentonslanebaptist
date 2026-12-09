@@ -504,11 +504,32 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 .apphow .shr{display:inline-block;vertical-align:-3px;width:18px;height:18px;color:#2f8240}
 #appinstall{border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
 @media(max-width:900px){.appw{grid-template-columns:minmax(0,1fr);gap:18px}.appw .appicon{width:84px;height:84px;border-radius:20px}}
+.cu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:22px;align-items:start}
+.cu details{background:#fff;border-radius:18px;color:#1c3322;border:1px solid var(--line);overflow:hidden;transition:box-shadow .2s}
+.cu details[open]{box-shadow:0 14px 30px rgba(31,74,42,.14)}
+.cu summary{list-style:none;display:grid;grid-template-columns:62px 58px minmax(0,1fr) 22px;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.cu summary::-webkit-details-marker{display:none}
+.cu .d{background:#2f8240;color:#fff;border-radius:12px;text-align:center;padding:7px 2px;font-weight:800;line-height:1.1;font-size:12px;text-transform:uppercase}
+.cu .d big{display:block;font:400 24px "DM Serif Display",Georgia,serif;text-transform:none}
+.cu .ic{width:58px;height:58px;border-radius:50%;object-fit:cover;background:var(--mint);border:3px solid #e6f2dc}
+.cu .t b{display:block;font-size:16px}.cu .t small{display:block;color:#4f6656;font-size:14px;margin-top:2px}
+.cu .t .spec{display:inline-block;background:#fff4c9;color:#6b5200;border-radius:99px;font-size:11px;font-weight:800;padding:2px 8px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.cu .chev{width:22px;height:22px;color:#2f8240;transition:transform .2s}
+.cu details[open] .chev{transform:rotate(180deg)}
+.cu .more{padding:0 16px 16px 16px;border-top:1px dashed var(--line);margin:0 14px}
+.cu .more p{margin:12px 0 6px;font-size:15px}.cu .more .facts2{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.cu .more .facts2 li{padding:3px 0}.cu .more .facts2 b{display:inline-block;min-width:5.5em;color:#2f8240}
+.cu .more .addcal{margin-top:12px}
+.cuhome{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cuempty{background:#fff;border-radius:16px;padding:16px 18px;color:#4f6656}
+@media(max-width:980px){.cuhome{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.cu summary{grid-template-columns:54px 46px minmax(0,1fr) 20px;gap:10px;padding:10px 12px}.cu .ic{width:46px;height:46px}}
 </style>
 </head>
 <body>
 <nav id="nav" aria-label="Main">
-  <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: join us for our Christmas light service. Date coming soon, all welcome!</b><b class="sm">Christmas light service, all welcome!</b> <a href="#year"><span class="lg">Find out more</span><span class="sm">More</span></a></div>
+  <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: Christmas songs on Saturday 19 December at 2pm, and our Christmas Day service at 10am. All welcome!</b><b class="sm">Christmas songs 19 Dec, Christmas Day 10am</b> <a href="#coming"><span class="lg">Find out more</span><span class="sm">More</span></a></div>
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Lentons Lane Baptist Church, home">
       <img src="tree.png" alt="" width="40" height="55">
@@ -558,6 +579,14 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
   </div>
 </section>
 
+
+<section class="band" id="next-up" data-page="home" style="padding-top:0">
+  <div class="wrap">
+    <h2>Coming up at Lentons Lane</h2>
+    <div class="cu cuhome" id="cu-home"><p class="cuempty">Loading what's coming up…</p></div>
+    <p style="margin-top:16px"><a class="btn ghost" href="#coming" style="color:var(--brick)">See everything coming up</a></p>
+  </div>
+</section>
 
 <section class="band verse" id="verse" data-page="home" aria-labelledby="vtitle">
   <div class="wrap">
@@ -693,13 +722,9 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
       <div class="mo"><img class="mi" src="christmas.jpg" alt="Watercolour illustration of a candlelit Christmas service in a chapel with a lit tree, a star and fairy lights"><b>Christmas</b><p>The church is decorated and we hold a light service to welcome Christmas.</p></div>
       <div class="mo"><img class="mi" src="fete.jpg" alt="Watercolour illustration of a church fete indoors with bunting, a cake stall, tombola and plant stall"><b>Fetes</b><p>Two church fetes each year, with dates shared here.</p></div>
     </div>
-    <h3 style="margin-top:34px;font-size:30px">Coming up</h3>
-    <ul class="cal">
-      <li><span class="d"><big>Dec</big>2026</span><span><b>Christmas light service</b><small>Date and time: <span class="fill">add date</span></small></span></li>
-      <li><span class="d"><big>25</big>Mar 2027</span><span><b>Maundy Thursday supper</b><small>Time: <span class="fill">add time</span></small><span class="addcal" data-ev="maundy"></span></span></li>
-      <li><span class="d"><big>Fete</big>2027</span><span><b>Church fete</b><small>Date: <span class="fill">add date</span></small></span></li>
-      <li><span class="d"><big>Sep</big>2027</span><span><b>Harvest lunch</b><small>Date: <span class="fill">add date</span></small></span></li>
-    </ul>
+    <h3 style="margin-top:34px;font-size:30px" id="coming">Coming up</h3>
+    <p>Our next services and special events. Tap one for details and to add it to your calendar.</p>
+    <div class="cu" id="cu-all"><p class="cuempty">Loading what's coming up…</p></div>
   </div>
 </section>
 
@@ -1110,10 +1135,11 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 {
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const days=[
- ["Sunday",[["10am–11am","Morning service and refreshments","All welcome",1],["3pm–5pm","Punjabi Christian Church","Weekly",0]]],
+ ["Sunday",[["10am–11am","Morning service and refreshments","All welcome",1],["3pm–5:30pm","Punjabi Christian Church","Weekly",0]]],
  ["Monday",[["6:30pm–8pm","Little Acorns Youth Club","Ages 7 to 11",1]]],
- ["Tuesday",[["6pm–7pm","Karate","Weekly",0]]],
+ ["Tuesday",[["6pm–8pm","Karate","Weekly",0]]],
  ["Wednesday",[["9am–11:30am","Stay & Play","Term time",1],["7pm–9pm","Christian Life Ministries prayer evening","Monthly",0]]],
+ ["Friday",[["7pm–9pm","Lights On: open church","All welcome",1]]],
  ["Saturday",[["Daytime","Little Legends Birthday Parties","By booking",0]]]
 ];
 {const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],td=DN[new Date().getDay()];
@@ -1423,6 +1449,33 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=
 btn.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.finally(function(){ev=null;btn.hidden=true;});});
 window.addEventListener("appinstalled",function(){btn.hidden=true;});
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}})();
+
+(function(){var boxes=[document.getElementById("cu-home"),document.getElementById("cu-all")];if(!boxes[1])return;
+var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var LOC="Lentons Lane Baptist Church, Lentons Lane, Coventry CV2 1NY";
+// Event pictures. Swap a file name here when a new picture is added.
+var ICONS=[[/christmas|carol|nativity|advent/i,"christmas.jpg"],[/easter|maundy|good friday|palm/i,"easter.jpg"],[/harvest/i,"harvest.jpg"],[/fete|fair|stall/i,"fete.jpg"],[/song|sing|concert|music|band/i,"hall-concert.jpg"],[/lunch|supper|tea|coffee|breakfast|meal/i,"welcome.jpg"],[/sunday service|service|worship/i,"church-inside.png"]];
+var ABOUT={sunday:"Our weekly service with hymns, prayer, a Bible reading and a message. Afterwards there is tea, coffee and a chat in the hall. Everyone is welcome, and there's no need to book."};
+function icon(t){for(var i=0;i<ICONS.length;i++)if(ICONS[i][0].test(t))return ICONS[i][1];return"church-front.png"}
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function t12(h){if(!h)return"";var p=h.split(":"),H=+p[0],m=p[1];return(H%12||12)+(m!=="00"?":"+m:"")+(H<12?"am":"pm")}
+function gcal(e){var d=e.date.replace(/-/g,""),dates;if(e.start){dates=d+"T"+e.start.replace(":","")+"00/"+d+"T"+(e.end||e.start).replace(":","")+"00"}else{var n=new Date(e.date+"T12:00:00");n.setDate(n.getDate()+1);dates=d+"/"+n.toISOString().slice(0,10).replace(/-/g,"")}
+return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title+" at Lentons Lane")+"&dates="+dates+"&ctz=Europe/London&location="+encodeURIComponent(LOC)+"&details="+encodeURIComponent((e.who?"Led by "+e.who+". ":"")+(e.note||ABOUT[e.kind]||""))}
+function ocal(e){var s=e.date+(e.start?"T"+e.start+":00":""),en=e.date+(e.end?"T"+e.end+":00":"");return"https://outlook.live.com/calendar/0/deeplink/compose?subject="+encodeURIComponent(e.title+" at Lentons Lane")+"&startdt="+s+(e.start?"&enddt="+en:"&allday=true")+"&location="+encodeURIComponent(LOC)}
+var cico='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.5"/></svg>';
+function card(e){var dt=new Date(e.date+"T12:00:00"),time=e.start?t12(e.start)+(e.end?"–"+t12(e.end):""):"All day";
+var led=/service/i.test(e.title);var sub=(e.who?(led?"Led by ":"With ")+esc(e.who)+" · ":(e.kind==="sunday"?"Speaker to be confirmed · ":""))+(e.start?t12(e.start):"");
+var about=e.note||ABOUT[e.kind]||"Join us at Lentons Lane. Everyone is welcome.";
+return'<details><summary><span class="d"><big>'+dt.getDate()+'</big>'+MO[dt.getMonth()]+'</span><img class="ic" src="'+icon(e.title)+'" alt="" loading="lazy"><span class="t">'+(e.kind==="special"?'<span class="spec">Special</span>':'')+'<b>'+esc(e.title)+'</b><small>'+sub+'</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
++'<div class="more"><p>'+esc(about)+'</p><ul class="facts2"><li><b>When</b>'+DN[dt.getDay()]+' '+dt.getDate()+' '+MF[dt.getMonth()]+', '+time+'</li>'+(e.who?'<li><b>'+(led?"Led by":"With")+'</b>'+esc(e.who)+'</li>':'')+'<li><b>Where</b>Lentons Lane Baptist Church, CV2 1NY</li></ul>'
++'<span class="addcal"><a href="'+gcal(e)+'" target="_blank" rel="noopener">'+cico+'Add to Google Calendar</a><a href="'+ocal(e)+'" target="_blank" rel="noopener">'+cico+'Outlook</a></span></div></details>'}
+function show(list){var today=new Date();today.setHours(0,0,0,0);var up=list.filter(function(e){return new Date(e.date+"T23:59:00")>=today});
+var lim=new Date(today);lim.setDate(lim.getDate()+56);
+var all=up.filter(function(e){return e.kind==="special"||new Date(e.date+"T12:00:00")<=lim});
+var home=up.filter(function(e){return e.kind==="special"}).slice(0,2);up.forEach(function(e){if(home.length<3&&home.indexOf(e)<0&&e.kind==="sunday")home.push(e)});home.sort(function(a,b){return a.date<b.date?-1:1});
+var none='<p class="cuempty">Every Sunday at 10am, everyone is welcome. Special events will appear here soon.</p>';
+if(boxes[0])boxes[0].innerHTML=home.length?home.map(card).join(""):none;boxes[1].innerHTML=all.length?all.map(card).join(""):none;}
+fetch("events.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){show(d.events||[])}).catch(function(){show([])});})();
 </script>
 </body>
 </html>
