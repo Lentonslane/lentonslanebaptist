@@ -594,6 +594,7 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 .cpray{font-style:italic;border-left:3px solid #f4d35e;padding-left:14px;margin-top:16px}
 @media(max-width:760px){.candle .wrap{grid-template-columns:minmax(0,1fr);gap:6px;text-align:center}.cpray{text-align:left}}
 @media(prefers-reduced-motion:reduce){.candle.lit .cflame,.candle.lit .cglow{animation:none}}
+section[id],header[id],h3[id]{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -1570,7 +1571,8 @@ const nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
 mb.addEventListener("click",()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.querySelector("em").textContent=o?"Close":"Menu"});
 document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mb.setAttribute("aria-expanded","false");mb.querySelector("em").textContent="Menu"}));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open"))mb.click()});
-const onS=()=>nav.classList.toggle("solid",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
+const onS=()=>{const y=Math.max(scrollY||0,(document.scrollingElement||document.documentElement).scrollTop||0,document.body.scrollTop||0);nav.classList.toggle("solid",y>60)};addEventListener("scroll",onS,{passive:true});document.addEventListener("scroll",onS,{passive:true,capture:true});onS();
+{const sn=document.createElement("div");sn.style.cssText="position:absolute;top:0;left:0;width:1px;height:60px;pointer-events:none";document.body.prepend(sn);if("IntersectionObserver" in window)new IntersectionObserver(es=>{nav.classList.toggle("solid",!es[0].isIntersecting)}).observe(sn)}
 }
 
 (function(){var b=document.getElementById("fbshow"),box=document.getElementById("fbbox");if(!b||!box)return;
