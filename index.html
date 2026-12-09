@@ -38,12 +38,13 @@ nav ul{display:flex;align-items:center;gap:2px 6px;list-style:none;margin:0;padd
 nav ul a{color:#1c3322;text-decoration:none;font-weight:700;padding:10px 10px;border-radius:99px;display:inline-block}
 nav ul a:hover{background:rgba(47,130,64,.1)}
 nav ul a.visit{background:#2f8240;color:#fff;padding:10px 18px;margin-left:6px}
+nav ul a{white-space:nowrap}
 .menu{display:none;align-items:center;gap:0;min-height:44px;padding:0 14px 0 12px;border-radius:99px;border:2px solid #2f8240;background:#fff;color:#1c3322;font:700 15px Figtree,sans-serif;cursor:pointer;position:relative;width:104px}
 .menu span{position:absolute;left:14px;width:20px;height:2px;background:#1c3322;border-radius:2px;transition:transform .2s,opacity .2s}
 .menu span:nth-child(1){top:15px}.menu span:nth-child(2){top:21px}.menu span:nth-child(3){top:27px}
 .menu em{font-style:normal;margin-left:30px}
 nav.open .menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}nav.open .menu span:nth-child(2){opacity:0}nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1560px){.menu{display:flex}nav ul{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(31,74,42,.2)}nav.open ul{display:flex}nav ul a{display:block;font-size:19px;padding:14px 16px;border-radius:12px}nav ul a.visit{margin:6px 0 0;text-align:center}}
+@media(max-width:1700px){.menu{display:flex}nav ul{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(31,74,42,.2)}nav.open ul{display:flex}nav ul a{display:block;font-size:19px;padding:14px 16px;border-radius:12px}nav ul a.visit{margin:6px 0 0;text-align:center}}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hero{position:relative;height:min(calc(100vw / 1.87),900px);min-height:600px;background:#eef4ee;color:#1c3322;overflow:hidden}
 .hero>svg,.heroimg{position:absolute;inset:0;width:100%;height:100%}.heroimg{object-fit:cover;object-position:100% 60%;display:block}
@@ -462,6 +463,30 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 #fbshow{border:0;font:inherit;font-weight:700;cursor:pointer}
 .fbsmall{font-size:.9rem;opacity:.8;margin-top:12px}
 @media(max-width:860px){.fbw{grid-template-columns:minmax(0,1fr);gap:20px}.fbbox iframe{height:560px}}
+.serm-feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center}
+.splayer{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#1f5a2b,#2f8240);box-shadow:0 18px 40px rgba(31,90,43,.18)}
+.splayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.splayer .sp-start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;border:0;cursor:pointer;background:transparent;color:#fff;font:inherit;text-align:center;padding:20px}
+.splayer .sp-start img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.splayer .sp-play{position:relative;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.splayer .sp-start:hover .sp-play{transform:scale(1.07)}
+.splayer .sp-play svg{width:30px;height:30px;color:#2f8240;margin-left:4px}
+.splayer .sp-start b{position:relative;font-size:19px}.splayer .sp-start small{position:relative;opacity:.9}
+.sinfo h2{margin:6px 0 8px}.sinfo .kick{font-weight:700;color:var(--brick);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.sinfo .meta{font-size:17px;margin:0 0 14px}
+.sfilter{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.sfilter button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.sfilter button[aria-pressed="true"]{background:#2f8240;color:#fff;border-color:#2f8240}
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.sitem{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sitem.on{border-color:#2f8240;box-shadow:0 0 0 2px #2f8240 inset}
+.sdate{background:var(--mint);color:#1f5a2b;border-radius:12px;text-align:center;padding:7px 4px;line-height:1.1}
+.sdate b{display:block;font:24px "DM Serif Display",serif}.sdate span{font-size:12px;font-weight:700;text-transform:uppercase}
+.sitem h3{font:700 16px Figtree,sans-serif;margin:0 0 2px}.sitem p{margin:0;font-size:14px;opacity:.8}
+.sitem .sbtn{border:0;background:#2f8240;color:#fff;border-radius:999px;padding:9px 14px;font:700 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:900px){.serm-feat{grid-template-columns:minmax(0,1fr)}.slist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sitem{grid-template-columns:50px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.sitem .sbtn{padding:8px 12px}}
+.smore{display:block;margin:16px auto 0;border:2px solid #2f8240;background:transparent;color:#2f8240;border-radius:999px;padding:10px 20px;font:700 15px Figtree,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -479,6 +504,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
       <li><a href="#families">Families</a></li>
       <li><a href="#faith">Faith</a></li>
       <li><a href="#stories">Stories</a></li>
+      <li><a href="#sermons">Sermons</a></li>
       <li><a href="#hymns">Hymns</a></li>
       <li><a href="#about">About us</a></li>
       <li><a href="#history">History</a></li>
@@ -986,6 +1012,23 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 </section>
 
 
+<header class="phead" data-page="sermons"><div class="wrap"><img src="tree.png" alt="" class="pht"><div><p class="crumb"><a href="#home">Home</a> › Sermons</p><h1>Sermons</h1><p>Missed a Sunday, or want to hear it again? Watch our recent Sunday messages from Lentons Lane.</p></div></div></header>
+<section class="band" id="sermon-player" data-page="sermons">
+  <div class="wrap serm-feat">
+    <div class="splayer" id="splayer"></div>
+    <div class="sinfo" id="sinfo"></div>
+  </div>
+</section>
+<section class="band" id="sermon-list" data-page="sermons" style="padding-top:0">
+  <div class="wrap">
+    <h2>All our sermons</h2>
+    <p>Choose a series, then press Play to watch a sermon here.</p>
+    <div class="sfilter" id="sfilter" role="group" aria-label="Filter by series"></div>
+    <div class="slist" id="slist"></div>
+    <p class="note">Our sermons are filmed on Sunday mornings and shared on Logos Sermons, which shows the video here. <a href="https://sermons.logos.com/profile/llbc-m" target="_blank" rel="noopener" style="color:var(--brick);font-weight:700">See every sermon on Logos</a></p>
+  </div>
+</section>
+
 <header class="phead" data-page="hymns"><div class="wrap"><img src="tree.png" alt="" class="pht"><div><p class="crumb"><a href="#home">Home</a> › Hymns</p><h1>Hymns and their stories</h1><p>The much-loved hymns we sing, the words in large print, and the remarkable stories of how they came to be written.</p></div></div></header>
 
 <section class="band hymns" id="hymn-reader" data-page="hymns">
@@ -1165,7 +1208,7 @@ if(cmp&&cr)cr.addEventListener("input",()=>cmp.style.setProperty("--x",cr.value+
 }
 
 {
-const PAGES=["home","whats-on","families","faith","stories","hymns","about","history","our-area","hall-hire","visit"];
+const PAGES=["home","whats-on","families","faith","sermons","stories","hymns","about","history","our-area","hall-hire","visit"];
 const secs=[...document.querySelectorAll("[data-page]")],links=[...document.querySelectorAll("#links a")],exc=[...document.querySelectorAll(".exc")];
 let cur="";
 const show=(pg)=>{if(pg===cur)return;cur=pg;secs.forEach(el=>el.hidden=el.dataset.page!==pg);
@@ -1316,6 +1359,24 @@ function load(){var w=Math.min(500,Math.max(280,Math.round(box.clientWidth||500)
 box.innerHTML='<iframe title="Lentons Lane Baptist Church on Facebook" src="'+u+'" loading="lazy" scrolling="yes" allow="encrypted-media"></iframe>';}
 b.addEventListener("click",function(){try{localStorage.setItem("llbc-fb","1")}catch(e){}load();});
 try{if(localStorage.getItem("llbc-fb")==="1")load();}catch(e){}})();
+
+(function(){var SM=[[1903134, "20261226-roger-gadsby", "2026-12-06", "Roger Gadsby", "", "Peace"], [1898893, "20261129-duncan-lane-why-worry", "2026-11-29", "Duncan Lane", "Why worry?", "A Church That Reaches People"], [1894699, "20261122-susan-cunningham", "2026-11-22", "Susan Cunningham", "", "A Church That Reaches People"], [1890115, "20261115-barry-keegan", "2026-11-15", "Barry Keegan", "Hebrews 11", "A Church That Reaches People"], [1885335, "20261108-ralph-hjanger", "2026-11-08", "Ralph Hanger", "", "A Church That Reaches People"], [1880716, "20261101-les-wade", "2026-11-01", "Les Wade", "", "A Church That Reaches People"], [1876245, "20261025-susan-cunningham", "2026-10-25", "Susan Cunningham", "", "A Church That Reaches People"], [1871103, "20261018-barry-keegan", "2026-10-18", "Barry Keegan", "", "A Church That Reaches People"], [1866278, "20261011-david-depledge", "2026-10-11", "David Depledge", "", "A Church That Reaches People"], [1861418, "20261004-barry-keegan", "2026-10-04", "Barry Keegan", "", "A Church That Reaches People"], [1856795, "20260927-barry-keegan-and-duncan-lane", "2026-09-27", "Barry Keegan and Duncan Lane", "", "A Church That Reaches People"], [1852050, "2026092026-alan-brown-harvest", "2026-09-20", "Alan Brown", "Harvest", "A Church That Reaches People"], [1847524, "20260913-susan-cunningham", "2026-09-13", "Susan Cunningham", "", "A Church That Reaches People"], [1842929, "20260906-david-rhodes", "2026-09-06", "David Rhodes", "", "A Church That Reaches People"], [1838406, "20260830-barry-keegan", "2026-08-30", "Barry Keegan", "", "A Church That Reaches People"], [1833734, "20260823-susan-cunningham", "2026-08-23", "Susan Cunningham", "", "A Church That Reaches People"], [1829364, "20260816-ralph-hanger", "2026-08-16", "Ralph Hanger", "", "A Church That Reaches People"], [1824973, "20260809-rager-gadsby", "2026-08-09", "Roger Gadsby", "", "A Church That Reaches People"], [1820747, "20260802-bazza-dunking-duncan", "2026-08-02", "Barry Keegan", "Duncan's baptism", "A Church That Reaches People"], [1816328, "20260726-david-rhodes", "2026-07-26", "David Rhodes", "", "A Church That Reaches People"], [1812049, "20260719-bazza", "2026-07-19", "Barry Keegan", "", "A Church That Reaches People"], [1806452, "20260706-david-depladge", "2026-07-12", "David Depledge", "", "Nehemiah's Prayer"], [1802230, "20260705-ralph-hanger", "2026-07-05", "Ralph Hanger", "", "Nehemiah's Prayer"], [1797982, "20260628-susan-cunnningham", "2026-06-28", "Susan Cunningham", "", "A Father's Love"], [1793598, "2026062-john-bernard", "2026-06-21", "John Bernard", "", "A Father's Love"], [1789229, "20260614-barry-keegan", "2026-06-14", "Barry Keegan", "", "I Am Living in God's Time, I Am Not an Accident"], [1784767, "20260507-darren-burgess", "2026-06-07", "Darren Burgess", "", "Who Am I?"], [1780305, "20260531-andrew-ransberry", "2026-05-31", "Andrew Ransberry", "", "What Were You Like as a Child?"], [1776334, "20260524-barry-keegan-fellowship-service", "2026-05-24", "Barry Keegan", "Fellowship service", "Who Is on the Lord's Side?"], [1771768, "20260517-william-sidhu", "2026-05-17", "William Sidhu", "", "Who Is on the Lord's Side?"], [1767112, "20260510-les-wade", "2026-05-10", "Les Wade", "", "Fishing"], [1762444, "20260503-alan-brown", "2026-05-03", "Alan Brown", "", "God's Law"]],box=document.getElementById("splayer"),info=document.getElementById("sinfo"),list=document.getElementById("slist"),fil=document.getElementById("sfilter");if(!box)return;
+var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function dp(d){var p=d.split("-");return{d:+p[2],m:+p[1]-1,y:p[0]}}
+function url(s){return"https://sermons.logos.com/sermons/"+s[0]+"-"+s[1]}
+var cur=SM[0],ser="All";
+function showInfo(s,first){var d=dp(s[2]);info.innerHTML='<span class="kick">'+(first?"Latest sermon":"Now showing")+'</span><h2>'+esc(s[4]||s[5])+'</h2><p class="meta">'+esc(s[3])+'<br>Sunday '+d.d+' '+MF[d.m]+' '+d.y+(s[4]?'<br>Series: '+esc(s[5]):'')+'</p><a class="btn ghost" style="color:var(--brick)" href="'+url(s)+'" target="_blank" rel="noopener">Open on Logos Sermons</a>';}
+function startBtn(s){box.innerHTML='<button type="button" class="sp-start"><img src="church-inside.png" alt=""><span class="sp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span><b>Play sermon</b><small>'+esc(s[3])+'</small></button>';box.querySelector("button").onclick=function(){play(s)};}
+function play(s){cur=s;box.innerHTML='<iframe src="https://sermons.logos.com/embed/sermons/'+s[0]+'" title="Sermon by '+esc(s[3])+'" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe>';showInfo(s,s===SM[0]);mark();}
+function mark(){[].forEach.call(list.children,function(el){el.classList.toggle("on",+el.dataset.id===cur[0])})}
+var more=false,mb=document.createElement("button");mb.type="button";mb.className="smore";list.after(mb);mb.onclick=function(){more=true;render()};
+function render(){var L=SM.filter(function(s){return ser==="All"||s[5]===ser});var lim=(ser==="All"&&!more)?8:L.length;mb.hidden=lim>=L.length;mb.textContent="Show all "+L.length+" sermons";list.innerHTML=L.slice(0,lim).map(function(s){var d=dp(s[2]);return'<div class="sitem" data-id="'+s[0]+'"><div class="sdate"><b>'+d.d+'</b><span>'+MO[d.m]+'</span></div><div><h3>'+esc(s[3])+'</h3><p>'+esc(s[4]?s[4]+' · '+s[5]:s[5])+' · '+d.y+'</p></div><button type="button" class="sbtn">Play</button></div>'}).join("");
+[].forEach.call(list.querySelectorAll(".sbtn"),function(b){b.onclick=function(){var id=+b.parentNode.dataset.id;var s=SM.filter(function(x){return x[0]===id})[0];play(s);box.scrollIntoView({behavior:"smooth",block:"center"});}});mark();}
+var names=["All"];SM.forEach(function(s){if(names.indexOf(s[5])<0)names.push(s[5])});
+fil.innerHTML=names.map(function(n){return'<button type="button" aria-pressed="'+(n==="All")+'">'+esc(n==="All"?"All sermons":n)+'</button>'}).join("");
+[].forEach.call(fil.children,function(b,i){b.onclick=function(){ser=names[i];more=false;[].forEach.call(fil.children,function(x){x.setAttribute("aria-pressed",x===b)});render();}});
+startBtn(cur);showInfo(cur,true);render();})();
 </script>
 </body>
 </html>
