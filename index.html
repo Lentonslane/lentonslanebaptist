@@ -55,7 +55,7 @@ nav ul a{white-space:nowrap}
 .menu span:nth-child(1){top:15px}.menu span:nth-child(2){top:21px}.menu span:nth-child(3){top:27px}
 .menu em{font-style:normal;margin-left:30px}
 nav.open .menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}nav.open .menu span:nth-child(2){opacity:0}nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1700px){.menu{display:flex}nav ul{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(31,74,42,.2)}nav.open ul{display:flex}nav ul a{display:block;font-size:19px;padding:14px 16px;border-radius:12px}nav ul a.visit{margin:6px 0 0;text-align:center}}
+@media(max-width:1860px){.menu{display:flex}nav ul{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(31,74,42,.2)}nav.open ul{display:flex}nav ul a{display:block;font-size:19px;padding:14px 16px;border-radius:12px}nav ul a.visit{margin:6px 0 0;text-align:center}}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hero{position:relative;height:min(calc(100vw / 1.87),900px);min-height:600px;background:#eef4ee;color:#1c3322;overflow:hidden}
 .hero>svg,.heroimg{position:absolute;inset:0;width:100%;height:100%}.heroimg{object-fit:cover;object-position:100% 60%;display:block}
@@ -609,7 +609,7 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
 </script>
 
 <nav id="nav" aria-label="Main">
-  <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: Christmas songs Sat 19 Dec at 2pm, Carol Service Sun 20 Dec at 10am, and Christmas Day service at 10am. All welcome!</b><b class="sm">Carols Sun 20 Dec 10am, Christmas Day 10am</b> <a href="#coming"><span class="lg">Find out more</span><span class="sm">More</span></a></div>
+  <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: Christmas songs Sat 19 Dec at 2pm, Carol Service Sun 20 Dec at 10am, and Christmas Day service at 10am. All welcome!</b><b class="sm">Carols 20th, Christmas Day 10am</b> <a href="#coming"><span class="lg">Find out more</span><span class="sm">More</span></a> <a href="#advent" id="advlink" hidden><span class="lg">Open today’s Advent door</span><span class="sm">Advent</span></a></div>
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Lentons Lane Baptist Church, home">
       <img src="tree.png" alt="" width="40" height="55">
@@ -621,6 +621,7 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
       <li><a href="#whats-on">What's on</a></li>
       <li><a href="#families">Families</a></li>
       <li><a href="#faith">Faith</a></li>
+      <li><a href="#candle">Light a candle</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#sermons">Sermons</a></li>
       <li><a href="#hymns">Hymns</a></li>
@@ -1099,6 +1100,13 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
   </div>
 </section>
 
+<section class="band" id="faith-candle" data-page="faith" style="padding-bottom:0">
+  <div class="wrap"><div class="ct" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#2a1f15;color:#f6eedb;border:0;padding:18px 22px">
+    <img src="candle.jpg" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:50%">
+    <div style="flex:1;min-width:200px"><b style="color:#f4d35e;font-size:20px">Light a candle</b><span style="display:block">Light a candle and bring someone or something to God in prayer.</span></div>
+    <a class="btn" href="#candle" style="background:#f4d35e;color:#3a2a14">Light a candle</a>
+  </div></div>
+</section>
 <section class="band prayer" id="prayers" data-page="faith">
   <div class="wrap pgrid">
     <div class="lp">
@@ -1659,7 +1667,7 @@ var HAVE=["wreath","star","manger","shepherds","gifts","donkey","dove","d1","d4"
 var FALL={d1:"adv-star.jpg",d4:"adv-donkey.jpg",d5:"adv-wreath.jpg",d6:"adv-star.jpg",d7:"adv-dove.jpg",d8:"adv-wreath.jpg",d9:"adv-donkey.jpg",d10:"adv-dove.jpg",d11:"adv-manger.jpg",d12:"adv-wreath.jpg",d13:"adv-donkey.jpg",d15:"adv-manger.jpg",d17:"adv-shepherds.jpg",d20:"adv-manger.jpg",d21:"adv-wreath.jpg",d22:"adv-star.jpg",d24:"adv-manger.jpg",d25:"adv-gifts.jpg"};
 function pic(k){return HAVE.indexOf(k)>=0?"adv-"+k+".jpg":(FALL[k]||"adv-wreath.jpg")}
 var now=new Date(),y=now.getMonth()===0?now.getFullYear()-1:now.getFullYear(),M=now.getMonth(),dd=now.getDate();
-var show=(M===11)||(M===10&&dd>=24)||(M===0&&dd<=6);if(!show)return;sec.hidden=false;
+var show=(M===11)||(M===10&&dd>=24)||(M===0&&dd<=6);if(!show)return;sec.hidden=false;var al=document.getElementById("advlink");if(al&&(M===11&&dd<=25||M===10))al.hidden=false;
 var today=M===11?dd:(M===0?31:0);
 var ORDER=[14,3,21,8,25,1,17,10,5,23,12,19,2,16,7,22,11,4,20,9,15,24,6,18,13];
 var key="llbc-adv-"+y,opened=[];try{opened=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
