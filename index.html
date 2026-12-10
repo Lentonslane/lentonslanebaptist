@@ -595,6 +595,8 @@ footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 @media(max-width:760px){.candle .wrap{grid-template-columns:minmax(0,1fr);gap:6px;text-align:center}.cpray{text-align:left}}
 @media(prefers-reduced-motion:reduce){.candle.lit .cflame,.candle.lit .cglow{animation:none}}
 section[id],header[id],h3[id]{scroll-margin-top:110px}
+.who3{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:640px){.who3{grid-template-columns:minmax(0,1fr)!important}}
+.safe.lead{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -845,10 +847,16 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
         <p>I look forward to meeting you.</p>
         <p class="sig"><b>Barry Keegan</b><br>Minister, Lentons Lane Baptist Church</p>
       </div>
+      <div class="safe lead">
+        <h3>Our church leadership</h3>
+        <p style="margin:0 0 6px"><b>Minister:</b> Pastor Barry Keegan</p>
+        <p style="margin:0"><b>Deacons:</b> Sheila Bourne, Steve Hart and Wendy Keegan</p>
+      </div>
       <div class="safe">
         <h3>Safeguarding</h3>
         <p>We are committed to keeping children, young people and adults at risk safe in all our activities.</p>
-        <p style="margin:0"><b>Safeguarding contact:</b> <span class="fill">Add name and phone</span></p>
+        <p style="margin:0 0 6px"><b>Lead safeguarding contact:</b> Wendy Keegan, <a href="tel:+447921884790" style="color:var(--brick);font-weight:700;white-space:nowrap">07921 884790</a></p>
+        <p style="margin:0">If you are worried about a child or adult, please talk to Wendy in confidence. If someone is in immediate danger, call 999.</p>
       </div>
     </div>
   </div>
@@ -992,7 +1000,7 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
         <li><b>Rooms</b><span><span class="fill">Add rooms and sizes</span></span></li>
         <li><b>Kitchen</b><span><span class="fill">Add kitchen details</span></span></li>
         <li><b>Price</b><span><span class="fill">Add hourly rate</span></span></li>
-        <li><b>To book</b><span>Email lentonslanebaptistchurch@gmail.com</span></li>
+        <li><b>To book</b><span>Call Wendy on 07921 884790 or email lentonslanebaptistchurch@gmail.com</span></li>
       </ul>
     </div>
     <div>
@@ -1025,6 +1033,13 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
     <div class="contact">
       <div class="ct"><b>Email</b><a href="mailto:lentonslanebaptistchurch@gmail.com" style="color:var(--ink)">lentonslanebaptistchurch<wbr>@gmail.com</a></div>
       <div class="ct"><b>Facebook</b><a href="https://www.facebook.com/LentonsLaneBaptistChurch/" style="color:var(--brick);font-weight:700">Find us on Facebook</a></div>
+    </div>
+    <h3 style="margin-top:28px">Who to contact</h3>
+    <div class="contact who3">
+      <div class="ct"><b>Pastoral and spiritual care</b>Pastor Barry Keegan<br><a href="tel:+447561419234" style="color:var(--brick);font-weight:700">07561 419234</a></div>
+      <div class="ct"><b>Stay &amp; Play, hall and room hire</b>Wendy Keegan<br><a href="tel:+447921884790" style="color:var(--brick);font-weight:700">07921 884790</a></div>
+      <div class="ct"><b>Sound, projection and technical</b>Steve Hart<br><a href="tel:+447840668304" style="color:var(--brick);font-weight:700">07840 668304</a></div>
+      <div class="ct"><b>Safeguarding</b>Wendy Keegan (lead)<br><a href="tel:+447921884790" style="color:var(--brick);font-weight:700">07921 884790</a></div>
     </div>
   </div>
 </section>
@@ -1663,7 +1678,7 @@ document.getElementById("advx").onclick=function(){dlg.close?dlg.close():dlg.rem
 dlg.addEventListener("click",function(e){if(e.target===dlg&&dlg.close)dlg.close()});})();
 
 (function(){var sec=document.getElementById("candle");if(!sec)return;var b=document.getElementById("clight"),c=document.getElementById("ccount"),pr=document.getElementById("cpray");
-var today=new Date().toISOString().slice(0,10),lit=false;try{lit=localStorage.getItem("llbc-candle")===today}catch(e){}
+var _n=new Date(),today=_n.getFullYear()+"-"+(_n.getMonth()+1)+"-"+_n.getDate(),lit=false;try{lit=localStorage.getItem("llbc-candle")===today}catch(e){}
 function say(n,mine){if(typeof n!=="number")return;c.textContent=n===1?(mine?"Yours is the first candle lit this week.":"1 candle lit this week."):n+" candles lit this week"+(mine?", including yours.":".")}
 function on(){sec.classList.add("lit");b.disabled=true;b.textContent="Your candle is lit";pr.hidden=false}
 if(lit)on();
