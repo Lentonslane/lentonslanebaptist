@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "events": [
-  {
-   "kind": "sunday",
-   "title": "Sunday service",
-   "who": "Ralph Hanger",
-   "date": "2026-12-13",
-   "start": "10:00",
-   "end": "11:00",
-   "note": ""
-  },
   {
    "kind": "special",
    "title": "Christmas songs",
@@ -123,6 +114,15 @@
    "title": "Sunday service",
    "who": "",
    "date": "2027-02-28",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-03-07",
    "start": "10:00",
    "end": "11:00",
    "note": ""
