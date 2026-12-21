@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "events": [
-  {
-   "kind": "special",
-   "title": "Christmas songs",
-   "who": "",
-   "date": "2026-12-19",
-   "start": "14:00",
-   "end": "16:00",
-   "note": ""
-  },
-  {
-   "kind": "special",
-   "title": "Carol Service",
-   "who": "Barry Keegan",
-   "date": "2026-12-20",
-   "start": "10:00",
-   "end": "11:00",
-   "note": "Our Christmas Carol Service, in place of the normal Sunday service. Everyone is welcome."
-  },
   {
    "kind": "special",
    "title": "Christmas Day service",
@@ -123,6 +105,15 @@
    "title": "Sunday service",
    "who": "",
    "date": "2027-03-07",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-03-14",
    "start": "10:00",
    "end": "11:00",
    "note": ""
