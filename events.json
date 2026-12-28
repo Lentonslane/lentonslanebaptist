@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "events": [
-  {
-   "kind": "special",
-   "title": "Christmas Day service",
-   "who": "Barry Keegan",
-   "date": "2026-12-25",
-   "start": "10:00",
-   "end": "10:30",
-   "note": ""
-  },
-  {
-   "kind": "sunday",
-   "title": "Sunday service",
-   "who": "Susan Cunningham",
-   "date": "2026-12-27",
-   "start": "10:00",
-   "end": "11:00",
-   "note": ""
-  },
   {
    "kind": "sunday",
    "title": "Sunday service",
@@ -114,6 +96,15 @@
    "title": "Sunday service",
    "who": "",
    "date": "2027-03-14",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  },
+  {
+   "kind": "sunday",
+   "title": "Sunday service",
+   "who": "",
+   "date": "2027-03-21",
    "start": "10:00",
    "end": "11:00",
    "note": ""
