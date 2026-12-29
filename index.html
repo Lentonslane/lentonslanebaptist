@@ -260,7 +260,7 @@ footer b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:
 .ac .src a{color:#1f5a2b}
 @media(max-width:980px){.areag{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.areag{grid-template-columns:minmax(0,1fr)}}
-[data-page][hidden]{display:none!important}
+[data-page][hidden]{display:none!important}.soff{display:none!important}
 .phead{background:var(--mint);padding:150px max(5vw,16px) 40px;position:relative;overflow:hidden}
 body.xm .phead{padding-top:184px}
 .phead .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
@@ -536,6 +536,7 @@ nav ul a.visit.on{background:#1f5a2b;color:#fff}
 footer .flinks{margin-top:8px}footer .flinks a{color:#d8f0c6;font-weight:700}
 .advent{background:linear-gradient(160deg,#1f5a2b,#2f8240 60%,#3d9450);color:#fff;position:relative;overflow:hidden}
 .advent:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 1.5px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:90px 90px,130px 130px,70px 70px;pointer-events:none}
+.newyear{background:linear-gradient(160deg,#1c2f5a,#2b4a86 60%,#3a5f9e)}.newyear p.lead{color:#e3ecfb}.nyv{font-family:inherit;font-size:clamp(19px,2.4vw,24px);line-height:1.45;max-width:34em;margin:22px 0 6px;font-style:italic}.nyc{display:block;color:#f3d98b;font-style:normal;font-weight:700}.nyp{max-width:40em;margin-top:20px;color:#eef3fc}.nyb{margin-top:22px}.newyear .btn.ghost{color:#fff;border-color:#fff}
 .advent .wrap{position:relative}.advent h2{color:#fff}.advent p.lead{color:#e6f4dc;max-width:40em}
 .advgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:dense;gap:10px;margin-top:22px}
 .ad{position:relative;aspect-ratio:1;perspective:700px;border:0;padding:0;background:none;cursor:pointer;border-radius:12px}
@@ -610,6 +611,7 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
 
 <nav id="nav" aria-label="Main">
   <div class="xmas" id="xmas" hidden><span>✦</span> <b class="lg">Christmas at Lentons Lane: Christmas songs Sat 19 Dec at 2pm, Carol Service Sun 20 Dec at 10am, and Christmas Day service at 10am. All welcome!</b><b class="sm">Carols 20th, Christmas Day 10am</b> <a href="#coming"><span class="lg">Find out more</span><span class="sm">More</span></a> <a href="#advent" id="advlink" hidden><span class="lg">Open today’s Advent door</span><span class="sm">Advent</span></a></div>
+  <div class="xmas" id="nybar" hidden><span>✦</span> <b class="lg">Happy New Year from Lentons Lane! Join us on Sundays at 10am. All welcome!</b><b class="sm">Happy New Year! Sundays 10am</b> <a href="#newyear"><span class="lg">A word for the new year</span><span class="sm">More</span></a></div>
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Lentons Lane Baptist Church, home">
       <img src="tree.png" alt="" width="40" height="55">
@@ -661,7 +663,19 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
 </section>
 
 
-<section class="band advent" id="advent" data-page="home" hidden>
+<section class="band advent newyear soff" id="newyear" data-page="home">
+  <div class="wrap">
+    <h2>A fresh start for the new year</h2>
+    <p class="lead">Whatever last year held, God's love doesn't run out. Every morning is a new beginning with him.</p>
+    <blockquote class="nyv">It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.</blockquote>
+    <cite class="nyc">Lamentations 3:22-23</cite>
+    <p class="nyp"><b>A prayer for the new year</b><br>Lord God, thank you for bringing us safely through another year. Go before us into this one. Be with us in the good days and the hard days, keep us close to you and to each other, and help us share your love on Lentons Lane and beyond. Amen.</p>
+    <p class="nyb"><a class="btn" href="#coming">See what's coming up</a> <a class="btn ghost" href="#candle">Light a candle</a></p>
+  </div>
+</section>
+<script>(function(){var s=document.getElementById("newyear");if(!s)return;var d=new Date(),M=d.getMonth(),D=d.getDate();if((M===11&&D>=27)||M===0)s.classList.remove("soff")})();</script>
+
+<section class="band advent soff" id="advent" data-page="home">
   <div class="wrap">
     <h2>Our Advent calendar</h2>
     <p class="lead">A window a day, all the way to Christmas. Open today's door for a Bible verse and a thought for the day. Doors open from the 1st to the 25th of December.</p>
@@ -1446,6 +1460,7 @@ if(wint){fx.classList.add("snow");for(let k=0;k<10;k++){const el=document.create
 else if(spring){const pk=["#f6c1d0","#f9d7e0","#f2a7bd","#fbe3ea"];base.forEach((el,k)=>{el.style.color=pk[k%4];el.innerHTML=petal})}
 else if(autumn){const au=["#c97b2e","#d9a33e","#a9562b","#e0b04a"];base.forEach((el,k)=>el.style.color=au[k%4])}}
 const xb=document.getElementById("xmas");if(xb&&M===11&&now.getDate()<=26){xb.hidden=false;document.body.classList.add("xm")}
+const nb=document.getElementById("nybar");if(nb&&((M===11&&now.getDate()>=27)||(M===0&&now.getDate()<=10))){nb.hidden=false;document.body.classList.add("xm")}
 // compare slider
 const cmp=document.getElementById("cmp"),cr=document.getElementById("cmpr");
 if(cmp&&cr)cr.addEventListener("input",()=>cmp.style.setProperty("--x",cr.value+"%"));
@@ -1667,7 +1682,7 @@ var HAVE=["wreath","star","manger","shepherds","gifts","donkey","dove","d1","d4"
 var FALL={d1:"adv-star.jpg",d4:"adv-donkey.jpg",d5:"adv-wreath.jpg",d6:"adv-star.jpg",d7:"adv-dove.jpg",d8:"adv-wreath.jpg",d9:"adv-donkey.jpg",d10:"adv-dove.jpg",d11:"adv-manger.jpg",d12:"adv-wreath.jpg",d13:"adv-donkey.jpg",d15:"adv-manger.jpg",d17:"adv-shepherds.jpg",d20:"adv-manger.jpg",d21:"adv-wreath.jpg",d22:"adv-star.jpg",d24:"adv-manger.jpg",d25:"adv-gifts.jpg"};
 function pic(k){return HAVE.indexOf(k)>=0?"adv-"+k+".jpg":(FALL[k]||"adv-wreath.jpg")}
 var now=new Date(),y=now.getMonth()===0?now.getFullYear()-1:now.getFullYear(),M=now.getMonth(),dd=now.getDate();
-var show=(M===11)||(M===10&&dd>=24)||(M===0&&dd<=6);if(!show)return;sec.hidden=false;var al=document.getElementById("advlink");if(al&&(M===11&&dd<=25||M===10))al.hidden=false;
+var show=(M===11&&dd<=26)||(M===10&&dd>=24);if(!show)return;sec.classList.remove("soff");var al=document.getElementById("advlink");if(al&&(M===11&&dd<=25||M===10))al.hidden=false;
 var today=M===11?dd:(M===0?31:0);
 var ORDER=[14,3,21,8,25,1,17,10,5,23,12,19,2,16,7,22,11,4,20,9,15,24,6,18,13];
 var key="llbc-adv-"+y,opened=[];try{opened=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
