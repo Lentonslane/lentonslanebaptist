@@ -748,7 +748,7 @@ g.addEventListener("click",end);setTimeout(end,2700);})();
     <div class="wkhead">
       <div>
         <h2>What's on this week</h2>
-        <p>Throughout the week there are various events happening, and we are always pleased to welcome new people.</p>
+        <p>What’s happening in our building over the next 7 days, straight from the church calendar. We are always pleased to welcome new people.</p>
       </div>
       <ul class="key"><li><span class="tag us">Church</span><span>Run by our church</span></li><li><span class="tag">Hire</span><span>Other groups who use our building</span></li></ul>
     </div>
@@ -1332,13 +1332,20 @@ const days=[
  ["Sunday",[["10am–11am","Morning service and refreshments","All welcome",1],["3pm–5:30pm","Punjabi Christian Church","Weekly",0]]],
  ["Monday",[["6:30pm–8pm","Little Acorns Youth Club","Ages 7 to 11",1]]],
  ["Tuesday",[["6pm–8pm","Karate","Weekly",0]]],
- ["Wednesday",[["9am–11:30am","Stay & Play","Term time",1],["7pm–9pm","Christian Life Ministries prayer evening","Monthly",0]]],
- ["Thursday",[["10am–5pm","Acupuncture clinic","By appointment",0]]],
- ["Friday",[["7pm–9pm","Lights On: open church","All welcome",1]]],
+ ["Wednesday",[["9am–11:30am","Stay & Play","Term time",1],["Monthly","Christian Life Ministries prayer evening","Evening",0]]],
+ ["Thursday",[]],
+ ["Friday",[]],
  ["Saturday",[["Daytime","Little Legends Birthday Parties","By booking",0]]]
 ];
-{const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],td=DN[new Date().getDay()];
-document.getElementById("days").innerHTML=days.map(([d,evs])=>`<div class="day${d===td?" today":""}"><h3>${d}${d===td?'<span class="tdy">Today</span>':""}</h3><div class="evs">${evs.map(([t,n,w,us])=>`<div class="ev"><span class="tm">${esc(t)}</span><div><b>${esc(n)}</b><span class="who">${esc(w)}<span class="tag${us?" us":""}">${us?"Church":"Hire"}</span></span></div></div>`).join("")}</div></div>`).join("")}
+{const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],td=DN[new Date().getDay()],box=document.getElementById("days");
+const card=(label,isToday,evs)=>`<div class="day${isToday?" today":""}"><h3>${label}${isToday?'<span class="tdy">Today</span>':""}</h3><div class="evs">${evs.length?evs.map(([t,n,w,us])=>`<div class="ev"><span class="tm">${esc(t)}</span><div><b>${esc(n)}</b><span class="who">${esc(w)}<span class="tag${us?" us":""}">${us?"Church":"Hire"}</span></span></div></div>`).join(""):'<div class="ev" style="grid-column:1/-1"><span class="who">Nothing on in the building</span></div>'}</div></div>`;
+box.innerHTML=days.map(([d,evs])=>card(d,d===td,evs)).join("");
+const t12=h=>{if(!h)return"";const[H,m]=h.split(":").map(Number);return(H%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(H<12?"am":"pm")};
+fetch("events.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{if(!d.week)return;const now=new Date();now.setHours(0,0,0,0);const out=[];
+for(let i=0;i<7;i++){const dt=new Date(now);dt.setDate(now.getDate()+i);const iso=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+const evs=d.week.filter(e=>e.date===iso).map(e=>[e.start?t12(e.start)+(e.end?"–"+t12(e.end):""):"All day",e.title,e.note,e.church]);
+out.push(card(DN[dt.getDay()]+" "+dt.getDate()+" "+MO[dt.getMonth()],i===0,evs))}
+box.innerHTML=out.join("")}).catch(()=>{})}
 
 const now=new Date().getFullYear();
 document.getElementById("yrs").textContent=now-1816;

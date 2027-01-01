@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "events": [
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Barry Keegan",
    "date": "2027-01-03",
    "start": "10:00",
    "end": "11:00",
@@ -13,7 +13,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Ralph Hanger",
    "date": "2027-01-10",
    "start": "10:00",
    "end": "11:00",
@@ -22,7 +22,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Barry Keegan",
    "date": "2027-01-17",
    "start": "10:00",
    "end": "11:00",
@@ -31,7 +31,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "William Sidhu",
    "date": "2027-01-24",
    "start": "10:00",
    "end": "11:00",
@@ -40,7 +40,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Susan Cunningham",
    "date": "2027-01-31",
    "start": "10:00",
    "end": "11:00",
@@ -49,7 +49,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "A. Betteridge",
    "date": "2027-02-07",
    "start": "10:00",
    "end": "11:00",
@@ -58,7 +58,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Susan Cunningham",
    "date": "2027-02-14",
    "start": "10:00",
    "end": "11:00",
@@ -67,7 +67,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Alan Brown",
    "date": "2027-02-21",
    "start": "10:00",
    "end": "11:00",
@@ -76,7 +76,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Ralph Hanger",
    "date": "2027-02-28",
    "start": "10:00",
    "end": "11:00",
@@ -85,7 +85,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Roger Gadsby",
    "date": "2027-03-07",
    "start": "10:00",
    "end": "11:00",
@@ -94,7 +94,7 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "Darren Burgess",
    "date": "2027-03-14",
    "start": "10:00",
    "end": "11:00",
@@ -103,11 +103,167 @@
   {
    "kind": "sunday",
    "title": "Sunday service",
-   "who": "",
+   "who": "David Depledge",
    "date": "2027-03-21",
    "start": "10:00",
    "end": "11:00",
    "note": ""
+  },
+  {
+   "kind": "special",
+   "title": "Maundy Thursday Supper",
+   "who": "",
+   "date": "2027-03-25",
+   "start": "18:00",
+   "end": "19:30",
+   "note": ""
+  },
+  {
+   "kind": "special",
+   "title": "Service",
+   "who": "Barry Keegan",
+   "date": "2027-03-26",
+   "start": "10:00",
+   "end": "11:00",
+   "note": ""
+  }
+ ],
+ "week": [
+  {
+   "date": "2027-01-02",
+   "start": "10:30",
+   "end": "12:00",
+   "title": "Little Legends party",
+   "note": "Private booking",
+   "church": false
+  },
+  {
+   "date": "2027-01-03",
+   "start": "10:00",
+   "end": "11:00",
+   "title": "Morning service and refreshments",
+   "note": "Led by Barry Keegan",
+   "church": true
+  },
+  {
+   "date": "2027-01-03",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Punjabi Christian Church",
+   "note": "Led by William Sidhu",
+   "church": false
+  },
+  {
+   "date": "2027-01-04",
+   "start": "18:30",
+   "end": "20:00",
+   "title": "Little Acorns Youth Club",
+   "note": "Ages 7 to 11",
+   "church": true
+  },
+  {
+   "date": "2027-01-05",
+   "start": "18:00",
+   "end": "20:00",
+   "title": "Karate",
+   "note": "Weekly class",
+   "church": false
+  },
+  {
+   "date": "2027-01-06",
+   "start": "09:00",
+   "end": "11:30",
+   "title": "Stay & Play",
+   "note": "Babies and toddlers with a grown-up",
+   "church": true
+  },
+  {
+   "date": "2027-01-09",
+   "start": "14:30",
+   "end": "16:00",
+   "title": "Little Legends party",
+   "note": "Private booking",
+   "church": false
+  },
+  {
+   "date": "2027-01-10",
+   "start": "10:00",
+   "end": "11:00",
+   "title": "Morning service and refreshments",
+   "note": "Led by Ralph Hanger",
+   "church": true
+  },
+  {
+   "date": "2027-01-10",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Punjabi Christian Church",
+   "note": "Led by William Sidhu",
+   "church": false
+  },
+  {
+   "date": "2027-01-11",
+   "start": "18:30",
+   "end": "20:00",
+   "title": "Little Acorns Youth Club",
+   "note": "Ages 7 to 11",
+   "church": true
+  },
+  {
+   "date": "2027-01-12",
+   "start": "18:00",
+   "end": "20:00",
+   "title": "Karate",
+   "note": "Weekly class",
+   "church": false
+  },
+  {
+   "date": "2027-01-13",
+   "start": "09:00",
+   "end": "11:30",
+   "title": "Stay & Play",
+   "note": "Babies and toddlers with a grown-up",
+   "church": true
+  },
+  {
+   "date": "2027-01-17",
+   "start": "10:00",
+   "end": "11:00",
+   "title": "Morning service and refreshments",
+   "note": "Led by Barry Keegan",
+   "church": true
+  },
+  {
+   "date": "2027-01-17",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Punjabi Christian Church",
+   "note": "Led by William Sidhu",
+   "church": false
+  },
+  {
+   "date": "2027-01-18",
+   "start": "18:30",
+   "end": "20:00",
+   "title": "Little Acorns Youth Club",
+   "note": "Ages 7 to 11",
+   "church": true
+  },
+  {
+   "date": "2027-01-19",
+   "start": "18:00",
+   "end": "20:00",
+   "title": "Karate",
+   "note": "Weekly class",
+   "church": false
+  },
+  {
+   "date": "2027-01-20",
+   "start": "09:00",
+   "end": "11:30",
+   "title": "Stay & Play",
+   "note": "Babies and toddlers with a grown-up",
+   "church": true
   }
  ]
 }
